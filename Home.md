@@ -1,1 +1,1 @@
-This library includes all the core `elvis` functionality, such as the mechanism to apply rules to your code and the implement of these [rules](Rules).
+This library includes all the core `elvis` functionality, such as the mechanism to apply [rules](Rules) to your code and the implement of these [rules](Rules).
