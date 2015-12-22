@@ -1,1 +1,1 @@
-Welcome to the elvis_core wiki!
+This library includes all the core `elvis` functionality, such as the mechanism to apply rules to your code and the implement of these rules.
