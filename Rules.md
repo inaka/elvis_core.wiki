@@ -405,13 +405,15 @@ Specifies an upper bound on function **line** length. Lines that are comments an
   - Default `false`
 - `CountWhitespace :: boolean()`
   - Default `false`
+- `IgnoreFunctions :: [{module(), function(), arity()}]`
+  - Default `[]`
 
 **Example**
 
 ```erlang
 {elvis_style, max_function_length}
 %% or
-{elvis_style, max_function_length, #{max_length => 50, count_comments => true, count_whitespace => false}}.
+{elvis_style, max_function_length, #{max_length => 50, count_comments => true, count_whitespace => false, ignore_functions => [{my_module, my_function, 0}]}}.
 ```
 
 ### No debug call
