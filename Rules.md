@@ -413,7 +413,10 @@ Specifies an upper bound on function **line** length. Lines that are comments an
 ```erlang
 {elvis_style, max_function_length}
 %% or
-{elvis_style, max_function_length, #{max_length => 50, count_comments => true, count_whitespace => false, ignore_functions => [{my_module, my_function, 0}]}}.
+{elvis_style, max_function_length, #{max_length => 50, 
+                                     count_comments => true, 
+                                     count_whitespace => false, 
+                                     ignore_functions => [{my_module, my_function, 0}]}}.
 ```
 
 ### No debug call
