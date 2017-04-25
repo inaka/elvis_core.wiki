@@ -42,14 +42,14 @@ All lines should be no longer than `MaxLineLength`.
 **Options**
 
 - `MaxLineLength :: integer().`
-  - Default `80`
+  - Default `100`
 
 **Example**
 
 ```erlang
-{elvis_style, line_length, #{limit => 80}}
+{elvis_style, line_length, #{limit => 100}}
 %% Old format 
-{elvis_style, line_length, [80]}
+{elvis_style, line_length, [100]}
 ```
 
 ### No Tabs
