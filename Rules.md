@@ -219,7 +219,7 @@ Avoid dynamic calls (i.e. `Module:f()`, `m:Function()` or `Module:Function()`) i
 ```erlang
 {elvis_style, invalid_dynamic_calls, #{ignore => [elvis]}}
 %% Old format
-{elvis_style, god_modules, [some_module]}
+{elvis_style, invalid_dynamic_calls, [some_module]}
 ```
 
 ### Used Ignored Variable
