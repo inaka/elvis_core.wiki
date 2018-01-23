@@ -195,14 +195,15 @@ There shouldn't be any modules that export a number of functions greater than th
 
 **Options**
 
-- None.
+- `IgnoreModules :: [atom()].`
+  - Default `[]`
 
 **Example**
 
 ```erlang
 {elvis_style, no_nested_try_catch}
 %% or
-{elvis_style, no_nested_try_catch, #{}}
+{elvis_style, no_nested_try_catch, #{ignore => [some_module]}}
 ```
 
 ### Invalid Dynamic Calls
