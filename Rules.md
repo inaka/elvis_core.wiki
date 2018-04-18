@@ -229,14 +229,15 @@ Don't use a variable whose name indicates it is actually an ignored variable (i.
 
 **Options**
 
-- None.
+- `IgnoreModules :: [atom()].`
+  - Default `[]`
 
 **Example**
 
 ```erlang
 {elvis_style, used_ignored_variable}
 %% or
-{elvis_style, used_ignored_variable, #{}}
+{elvis_style, used_ignored_variable, #{ignore => [some_module]}}
 ```
 
 ### No Behavior Info
