@@ -1,8 +1,8 @@
 # Rules
- 
+
 In this document we present all the rules supported by `elvis`, along with the available configuration options for each one.
 
-## Style 
+## Style
 
 - [Line Length](#line-length)
 - [No Tabs](#no-tabs)
@@ -25,7 +25,9 @@ In this document we present all the rules supported by `elvis`, along with the a
 - [DRY: Don't Repeat Youself](#dry)
 - [Max Module Line Length](#max-module-length)
 - [Max Function Line Length](#max-function-length)
+- [No call](#no-call)
 - [No debug call](#no-debug-call)
+- [No Common Caveats](#no-common-caveats)
 
 ## Project
 
@@ -48,7 +50,7 @@ All lines should be no longer than `MaxLineLength`.
 
 ```erlang
 {elvis_style, line_length, #{limit => 100}}
-%% Old format 
+%% Old format
 {elvis_style, line_length, [100]}
 ```
 
@@ -121,7 +123,7 @@ Macros should not be used in dynamic calls, either in the module position (i.e. 
 
 ### Operator Spaces
 
-There should be a space in the position (e.g. `right` or `left`) of the operators specified. The operator can actually be any string, but the default configuration for this rule is 
+There should be a space in the position (e.g. `right` or `left`) of the operators specified. The operator can actually be any string, but the default configuration for this rule is
 
 **Options**
 
@@ -132,7 +134,7 @@ There should be a space in the position (e.g. `right` or `left`) of the operator
 
 ```erlang
 {elvis_style, operator_spaces, #{rules => [{right, ","}, {right, "++"}, {left, "++"}]}}
-%% Old format 
+%% Old format
 {elvis_style, operator_spaces, [{right, ","}, {right, "++"}, {left, "++"}]}
 ```
 
@@ -149,7 +151,7 @@ There shouldn't be any nested expressions that exceed the limit specified in the
 
 ```erlang
 {elvis_style, nesting_level, #{level => 3}}
-%% Old format 
+%% Old format
 {elvis_style, nesting_level, [3]}
 ```
 
@@ -258,7 +260,7 @@ Don't use `behavior_info` attribute use `callback` instead.
 
 ### Module Naming Convention
 
-All modules should be named according to the regular expression provided. Modules in the list of ignored modules can 
+All modules should be named according to the regular expression provided. Modules in the list of ignored modules can
 
 **Options**
 
@@ -353,9 +355,9 @@ Don't use record in `spec`s, use a type that maps to the record instead. For exa
 
 ### DRY
 
-The *Don't Repeat Yourself* ([DRY](http://en.wikipedia.org/wiki/Don't_repeat_yourself)) rule checks if there is repeated code within a module. A piece of code is considered repeated or duplicated when its structure can be found in at least another piece of code in the same module. 
+The *Don't Repeat Yourself* ([DRY](http://en.wikipedia.org/wiki/Don't_repeat_yourself)) rule checks if there is repeated code within a module. A piece of code is considered repeated or duplicated when its structure can be found in at least another piece of code in the same module.
 
-The `min_complexity` option determines the level of complexity a structure should have in order to be considered as repeated. For example, a simple list concatenation of two variables (i.e. `X ++ Y`) is a fairly simple expression that could be used any number of times within a module, but it wouldn't be correct to report it as repeated code. Only more complex expressions like an entire `case` structure would qualify as repeated code when all its clauses have the exact same code. 
+The `min_complexity` option determines the level of complexity a structure should have in order to be considered as repeated. For example, a simple list concatenation of two variables (i.e. `X ++ Y`) is a fairly simple expression that could be used any number of times within a module, but it wouldn't be correct to report it as repeated code. Only more complex expressions like an entire `case` structure would qualify as repeated code when all its clauses have the exact same code.
 
 It's possible to tune the `min_complexity` parameter to what you consider correct by performing a trial and error process of setting a value and checking what `elvis` reports and repeat.
 
@@ -415,10 +417,28 @@ Specifies an upper bound on function **line** length. Lines that are comments an
 ```erlang
 {elvis_style, max_function_length}
 %% or
-{elvis_style, max_function_length, #{max_length => 50, 
-                                     count_comments => true, 
-                                     count_whitespace => false, 
+{elvis_style, max_function_length, #{max_length => 50,
+                                     count_comments => true,
+                                     count_whitespace => false,
                                      ignore_functions => [{my_module, my_function, 0}]}}.
+```
+
+### No call
+
+This and the following two rules - [No debug call](#no-debug-call) and [No Common Caveats](#no-common-caveats) all raise warnings when certain functions are called.  This rule is used internally to implement the others and on its own makes no checks on your code (the default `no_call_functions` list is empty).  However, it is a convenient place to add your own list of calls to avoid (especially calls to third party libraries, where you can't just deprecate undesired functions).
+
+**Options**
+
+- `ignore :: [module()]`.
+  - Default `[]`.
+- `no_call_functions :: [{module(), atom(), non_neg_integer()} | {module(), atom()}]`.
+   - Default `[]`.
+
+**Examples**
+
+```erlang
+{elvis_style, no_call, #{ignore => [elvis],
+                         no_call_functions => [{timer, send_after}, {io, format, 2}]}}.
 ```
 
 ### No debug call
@@ -439,6 +459,31 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 %% or
 {elvis_style, no_debug_call, #{ignore => [elvis],
                                debug_functions => [{ct, pal}, {io, format, 2}]}}.
+```
+
+### No Common Caveats
+
+The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" options that have entirely equivalent (efficicient) alternatives.
+
+**Options**
+
+- `ignore :: [module()]`.
+  - Default `[]`.
+- `caveat_functions :: [{module(), atom(), non_neg_integer()} | {module(), atom()}]`.
+   - Default `[{timer, send_after,2},
+               {timer, send_after,3},
+               {timer, send_interval,2},
+               {timer, send_interval,3},
+               {erlang, size, 1}
+              ]`.
+
+**Examples**
+
+```erlang
+{elvis_style, no_common_caveats_call}
+%% or
+{elvis_style, no_common_caveats_call, #{ignore => [elvis],
+                                        caveat_functions => [{timer, send_interval}]}}.
 ```
 
 ### No deps master erlang.mk
