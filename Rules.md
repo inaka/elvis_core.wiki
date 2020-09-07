@@ -1,6 +1,6 @@
 # Rules
 
-In this document we present all the rules supported by `elvis`, along with the available configuration options for each one.
+In this document we present all the rules supported by `elvis`, along with the available configuration options for each one. At the end of this document we share an [example `elvis.config` file](#example-elvisconfig) you can copy-paste (in your project's root) and then tweak to your liking.
 
 ## Style
 
@@ -568,4 +568,44 @@ Check the `elvis.config` doesn't have an old file format.
 
 ```erlang
 {elvis_project, old_configuration_format}
+```
+
+## Example `elvis.config`
+
+```erlang
+[{elvis, [
+    {config, [
+        #{ dirs => ["src/**"],
+           filter => "*.erl",
+           ruleset => erl_files,
+           rules => [
+               % your exceptional rules
+           ] },
+        #{ dirs => ["test/**"],
+           filter => "*.erl",
+           ruleset => erl_files,
+           rules => [
+               % your exceptional rules
+           ] },
+        #{ dirs => ["."],
+           filter => "Makefile",
+           ruleset => makefiles,
+           rules => [
+               % your exceptional rules
+           ] },
+        #{ dirs => ["."],
+           filter => "rebar.config",
+           ruleset => rebar_config,
+           rules => [
+               % your exceptional rules
+           ] },
+        #{ dirs => ["."],
+           filter => "elvis.config",
+           ruleset => elvis_config,
+           rules => [
+               % your exceptional rules
+           ] }
+    ]},
+    {verbose, true}
+]}].
 ```
