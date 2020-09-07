@@ -165,9 +165,9 @@ There shouldn't be any modules that export a number of functions greater than th
 
 **Options**
 
-- `MaxExportedFuns :: integer().`
+- `MaxExportedFuns :: non_neg_integer().`
   - Default `25`
-- `IgnoreModules :: [atom()].`
+- `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
