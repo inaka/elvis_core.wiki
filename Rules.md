@@ -443,7 +443,7 @@ This and the following two rules - [No debug call](#no-debug-call) and [No Commo
 
 - `ignore :: [module()]`.
   - Default `[]`.
-- `no_call_functions :: [{module(), function(), non_neg_integer()} | {module(), function()}]`.
+- `no_call_functions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[]`.
 
 **Examples**
@@ -460,7 +460,7 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 
 - `ignore :: [module()]`.
   - Default `[]`.
-- `debug_functions :: [{module(), function(), non_neg_integer()} | {module(), function()}]`.
+- `debug_functions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}]`.
 
 **Examples**
@@ -480,7 +480,7 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 
 - `ignore :: [module()]`.
   - Default `[]`.
-- `caveat_functions :: [{module(), function(), non_neg_integer()} | {module(), function()}]`.
+- `caveat_functions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[{timer, send_after,2},
                {timer, send_after,3},
                {timer, send_interval,2},
