@@ -406,7 +406,7 @@ Specifies an upper bound on module file **line** length. It is possible to add e
 ```erlang
 {elvis_style, max_module_length}
 %% or
-{elvis_style, max_module_length, #{max_length => 1000, ignore => [my_module], count_comments => true, count_whitespace => false}}.
+{elvis_style, max_module_length, #{max_length => 500, ignore => [], count_comments => false, count_whitespace => false}}.
 ```
 
 ### Max Function Length
