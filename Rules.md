@@ -300,17 +300,19 @@ All functions should be named according to the regular expression provided. Some
 
 ### Variable Naming Convention
 
-All variables should be named according to the regular expression provided.
+All variables should be named according to the regular expression provided. Some modules can be ignored.
 
 **Options**
 
 - `Regex :: string()`.
   - Default `"^_?([A-Z][0-9a-zA-Z]*)$"`.
+- `IgnoreModules :: [module()]`.
+  - Default `[]`.
 
 **Example**
 
 ```erlang
-{elvis_style, variable_naming_convention, #{regex => "^_?([A-Z][0-9a-zA-Z]*)$"}}
+{elvis_style, variable_naming_convention, #{regex => "^_?([A-Z][0-9a-zA-Z]*)$", ignore => []}}
 ```
 
 ### State Record and Type
