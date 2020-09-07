@@ -142,17 +142,19 @@ There should be a space in the position (e.g. `right` or `left`) of the operator
 
 ### Nesting Level
 
-There shouldn't be any nested expressions that exceed the limit specified in the configuration.
+There shouldn't be any nested expressions that exceed the limit specified in the configuration. Modules can be ignored.
 
 **Options**
 
 - `MaxLevel :: integer().`
   - Default `3`
+- `Ignore :: [module()].`
+  - Default `[]`
 
 **Example**
 
 ```erlang
-{elvis_style, nesting_level, #{level => 3}}
+{elvis_style, nesting_level, #{level => 3, ignore => []}}
 %% Old format
 {elvis_style, nesting_level, [3]}
 ```
