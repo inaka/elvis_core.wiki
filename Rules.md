@@ -369,17 +369,21 @@ The `min_complexity` option determines the level of complexity a structure shoul
 
 It's possible to tune the `min_complexity` parameter to what you consider correct by performing a trial and error process of setting a value and checking what `elvis` reports and repeat.
 
+Some modules can be ignored.
+
 **Options**
 
 - `MinComplexity :: non_neg_integer()`.
-  - Default `5`.
+  - Default `10`.
+- `IgnoreModules :: [module()]`.
+  - Default `[]`.
 
 **Example**
 
 ```erlang
 {elvis_style, dont_repeat_yourself}
 %% or
-{elvis_style, dont_repeat_yourself, #{min_complexity => 10}}
+{elvis_style, dont_repeat_yourself, #{min_complexity => 10, ignore => []}}
 ```
 
 ### Max Module Length
