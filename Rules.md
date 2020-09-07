@@ -218,7 +218,7 @@ Avoid dynamic calls (i.e. `Module:f()`, `m:Function()` or `Module:Function()`) i
 
 **Options**
 
-- `IgnoreModules :: [atom()].`
+- `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
@@ -235,7 +235,7 @@ Don't use a variable whose name indicates it is actually an ignored variable (i.
 
 **Options**
 
-- `IgnoreModules :: [atom()].`
+- `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
@@ -270,7 +270,7 @@ All modules should be named according to the regular expression provided. Module
 
 - `Regex :: string()`.
   - Default `"^([a-z][a-z0-9]*_?)*(_SUITE)?$"`.
-- `IgnoreModules :: [atom()]`.
+- `IgnoreModules :: [module()]`.
   - Default `[]`.
 
 **Example**
@@ -435,7 +435,7 @@ This and the following two rules - [No debug call](#no-debug-call) and [No Commo
 
 - `ignore :: [module()]`.
   - Default `[]`.
-- `no_call_functions :: [{module(), atom(), non_neg_integer()} | {module(), atom()}]`.
+- `no_call_functions :: [{module(), function(), non_neg_integer()} | {module(), function()}]`.
    - Default `[]`.
 
 **Examples**
@@ -453,7 +453,7 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 
 - `ignore :: [module()]`.
   - Default `[]`.
-- `debug_functions :: [{module(), atom(), non_neg_integer()} | {module(), atom()}]`.
+- `debug_functions :: [{module(), function(), non_neg_integer()} | {module(), function()}]`.
    - Default `[{ct, pal}, {io, format, 1}, {io, format, 2}]`.
 
 **Examples**
@@ -473,7 +473,7 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 
 - `ignore :: [module()]`.
   - Default `[]`.
-- `caveat_functions :: [{module(), atom(), non_neg_integer()} | {module(), atom()}]`.
+- `caveat_functions :: [{module(), function(), non_neg_integer()} | {module(), function()}]`.
    - Default `[{timer, send_after,2},
                {timer, send_after,3},
                {timer, send_interval,2},
@@ -496,7 +496,7 @@ Don't use `master` tag use specific tags or commits instead.
 
 **Options**
 
-- `IgnoreModules :: [atom]`.
+- `IgnoreModules :: [module()]`.
   - Default `[]`.
 
 **Example**
@@ -511,7 +511,7 @@ Don't use `master` tag use specific tags or commits instead.
 
 **Options**
 
-- `IgnoreModules :: [atom]`.
+- `IgnoreModules :: [module()]`.
   - Default `[]`.
 
 **Example**
@@ -531,7 +531,7 @@ Use an specific protocol for deps.
 
 - `Regex :: string()`.
   - Default `https://.*`.
-- `IgnoreModules :: [atom()].`
+- `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
@@ -551,7 +551,7 @@ Use an specific protocol for deps.
 
 - `Regex :: string()`.
   - Default `https://.*`.
-- `IgnoreModules :: [atom()].`
+- `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
