@@ -295,7 +295,7 @@ All functions should be named according to the regular expression provided. Some
 **Example**
 
 ```erlang
-{elvis_style, function_naming_convention, #{regex => "^([a-z]*_?)*(_SUITE)?$", ignore => []}}
+{elvis_style, function_naming_convention, #{regex => "^([a-z][a-z0-9]*_?)*$", ignore => []}}
 ```
 
 ### Variable Naming Convention
