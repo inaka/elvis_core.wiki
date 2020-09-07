@@ -209,7 +209,7 @@ There shouldn't be any modules that export a number of functions greater than th
 ```erlang
 {elvis_style, no_nested_try_catch}
 %% or
-{elvis_style, no_nested_try_catch, #{ignore => [some_module]}}
+{elvis_style, no_nested_try_catch, #{ignore => []}}
 ```
 
 ### Invalid Dynamic Calls
@@ -224,7 +224,7 @@ Avoid dynamic calls (i.e. `Module:f()`, `m:Function()` or `Module:Function()`) i
 **Example**
 
 ```erlang
-{elvis_style, invalid_dynamic_call, #{ignore => [elvis]}}
+{elvis_style, invalid_dynamic_call, #{ignore => [some_module]}}
 %% Old format
 {elvis_style, invalid_dynamic_call, [some_module]}
 ```
@@ -243,7 +243,7 @@ Don't use a variable whose name indicates it is actually an ignored variable (i.
 ```erlang
 {elvis_style, used_ignored_variable}
 %% or
-{elvis_style, used_ignored_variable, #{ignore => [some_module]}}
+{elvis_style, used_ignored_variable, #{ignore => []}}
 ```
 
 ### No Behavior Info
