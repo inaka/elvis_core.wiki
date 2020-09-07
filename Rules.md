@@ -283,17 +283,19 @@ All modules should be named according to the regular expression provided. Module
 
 ### Function Naming Convention
 
-All functions should be named according to the regular expression provided.
+All functions should be named according to the regular expression provided. Some modules can be ignored.
 
 **Options**
 
 - `Regex :: string()`.
   - Default `"^([a-z][a-z0-9]*_?)*(_SUITE)?$"`.
+- `IgnoreModules :: [module()]`.
+  - Default `[]`.
 
 **Example**
 
 ```erlang
-{elvis_style, function_naming_convention, #{regex => "^([a-z]*_?)*(_SUITE)?$"}}
+{elvis_style, function_naming_convention, #{regex => "^([a-z]*_?)*(_SUITE)?$", ignore => []}}
 ```
 
 ### Variable Naming Convention
