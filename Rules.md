@@ -474,7 +474,7 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 
 ### No Common Caveats
 
-The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" options that have entirely equivalent (efficicient) alternatives.
+The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" options that have entirely equivalent (efficient) alternatives.
 
 **Options**
 
@@ -493,8 +493,12 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 ```erlang
 {elvis_style, no_common_caveats_call}
 %% or
-{elvis_style, no_common_caveats_call, #{ignore => [elvis],
-                                        caveat_functions => [{timer, send_interval}]}}.
+{elvis_style, no_common_caveats_call, #{ignore => [],
+                                        caveat_functions => [{timer, send_after,2},
+                                                             {timer, send_after,3},
+                                                             {timer, send_interval,2},
+                                                             {timer, send_interval,3},
+                                                             {erlang, size, 1}]}}.
 ```
 
 ### No deps master erlang.mk
