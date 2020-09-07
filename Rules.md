@@ -264,7 +264,7 @@ Don't use `behavior_info` attribute use `callback` instead.
 
 ### Module Naming Convention
 
-All modules should be named according to the regular expression provided. Modules in the list of ignored modules can
+All modules should be named according to the regular expression provided. Modules in the list of ignored modules will not be analyzed.
 
 **Options**
 
