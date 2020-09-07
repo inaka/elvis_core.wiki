@@ -43,7 +43,7 @@ All lines should be no longer than `MaxLineLength`. Comments can be skipped.
 
 **Options**
 
-- `MaxLineLength :: integer().`
+- `MaxLineLength :: pos_integer().`
   - Default `100`
 - `SkipComments :: boolean().`
   - Default `false`
@@ -146,7 +146,7 @@ There shouldn't be any nested expressions that exceed the limit specified in the
 
 **Options**
 
-- `MaxLevel :: integer().`
+- `MaxLevel :: pos_integer().`
   - Default `3`
 - `Ignore :: [module()].`
   - Default `[]`
