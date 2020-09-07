@@ -461,15 +461,15 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 - `ignore :: [module()]`.
   - Default `[]`.
 - `debug_functions :: [{module(), function(), non_neg_integer()} | {module(), function()}]`.
-   - Default `[{ct, pal}, {io, format, 1}, {io, format, 2}]`.
+   - Default `[{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}]`.
 
 **Examples**
 
 ```erlang
 {elvis_style, no_debug_call}
 %% or
-{elvis_style, no_debug_call, #{ignore => [elvis],
-                               debug_functions => [{ct, pal}, {io, format, 2}]}}.
+{elvis_style, no_debug_call, #{ignore => [],
+                               debug_functions => [{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}]}}.
 ```
 
 ### No Common Caveats
