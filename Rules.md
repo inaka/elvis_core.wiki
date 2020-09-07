@@ -305,12 +305,12 @@ All variables should be named according to the regular expression provided.
 **Options**
 
 - `Regex :: string()`.
-  - Default `"^([A-Z][0-9a-zA-Z]*)$"`.
+  - Default `"^_?([A-Z][0-9a-zA-Z]*)$"`.
 
 **Example**
 
 ```erlang
-{elvis_style, variable_naming_convention, #{regex => "^([A-Z][0-9a-zA-Z]*)$"}}
+{elvis_style, variable_naming_convention, #{regex => "^_?([A-Z][0-9a-zA-Z]*)$"}}
 ```
 
 ### State Record and Type
