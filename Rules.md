@@ -39,17 +39,19 @@ In this document we present all the rules supported by `elvis`, along with the a
 
 ### Line Length
 
-All lines should be no longer than `MaxLineLength`.
+All lines should be no longer than `MaxLineLength`. Comments can be skipped.
 
 **Options**
 
 - `MaxLineLength :: integer().`
   - Default `100`
+- `SkipComments :: boolean().`
+  - Default `false`
 
 **Example**
 
 ```erlang
-{elvis_style, line_length, #{limit => 100}}
+{elvis_style, line_length, #{limit => 100, skip_comments => false}}
 %% Old format
 {elvis_style, line_length, [100]}
 ```
