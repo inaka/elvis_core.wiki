@@ -449,8 +449,7 @@ This and the following two rules - [No debug call](#no-debug-call) and [No Commo
 **Examples**
 
 ```erlang
-{elvis_style, no_call, #{ignore => [elvis],
-                         no_call_functions => [{timer, send_after}, {io, format, 2}]}}.
+{elvis_style, no_call, #{ignore => [], no_call_functions => []}}.
 ```
 
 ### No debug call
