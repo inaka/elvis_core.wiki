@@ -201,7 +201,7 @@ There shouldn't be any modules that export a number of functions greater than th
 
 **Options**
 
-- `IgnoreModules :: [atom()].`
+- `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
