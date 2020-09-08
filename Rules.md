@@ -390,6 +390,8 @@ Some modules can be ignored.
 
 Specifies an upper bound on module file **line** length. It is possible to add exceptions for specific modules by adding them to the `ignore` list. Lines that are comments and/or whitespace can be included or excluded from the line count.
 
+**Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
+
 **Options**
 
 - `MaxLength :: non_neg_integer()`.
@@ -439,6 +441,8 @@ Specifies an upper bound on function **line** length. Lines that are comments an
 
 This and the following two rules - [No debug call](#no-debug-call) and [No Common Caveats](#no-common-caveats) all raise warnings when certain functions are called.  This rule is used internally to implement the others and on its own makes no checks on your code (the default `no_call_functions` list is empty).  However, it is a convenient place to add your own list of calls to avoid (especially calls to third party libraries, where you can't just deprecate undesired functions).
 
+**Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
+
 **Options**
 
 - `ignore :: [module()]`.
@@ -487,6 +491,8 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
                {timer, send_interval,3},
                {erlang, size, 1}
               ]`.
+
+**Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
 
 **Examples**
 
@@ -590,16 +596,26 @@ Check the `elvis.config` doesn't have an old file format.
 ```erlang
 [{elvis, [
     {config, [
-        #{ dirs => ["src/**"],
+        #{ dirs => ["src/**", "test/**"],
            filter => "*.erl",
            ruleset => erl_files,
            rules => [
-               % your exceptional rules
-           ] },
-        #{ dirs => ["test/**"],
-           filter => "*.erl",
-           ruleset => erl_files,
-           rules => [
+               % these are not enforced by default, so are added here for completeness
+                {elvis_style, max_module_length,
+                    #{ ignore => [],
+                       max_length => 500,
+                       count_comments => false,
+                       count_whitespace => false }
+                },
+                {elvis_style, no_debug_call,
+                    #{ ignore => [],
+                       debug_functions => [{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}] }
+                },
+                {elvis_style, no_common_caveats_call, 
+                    #{ ignore => [],
+                       caveat_functions => [{timer, send_after, 2}, {timer, send_after, 3},
+                                            {timer, send_interval, 2}, {timer, send_interval, 3},
+                                            {erlang, size, 1}]}}
                % your exceptional rules
            ] },
         #{ dirs => ["."],
