@@ -601,21 +601,8 @@ Check the `elvis.config` doesn't have an old file format.
            ruleset => erl_files,
            rules => [
                % these are not enforced by default, so are added here for completeness
-                {elvis_style, max_module_length,
-                    #{ ignore => [],
-                       max_length => 500,
-                       count_comments => false,
-                       count_whitespace => false }
-                },
-                {elvis_style, no_debug_call,
-                    #{ ignore => [],
-                       debug_functions => [{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}] }
-                },
-                {elvis_style, no_common_caveats_call, 
-                    #{ ignore => [],
-                       caveat_functions => [{timer, send_after, 2}, {timer, send_after, 3},
-                                            {timer, send_interval, 2}, {timer, send_interval, 3},
-                                            {erlang, size, 1}]}}
+                {elvis_style, max_module_length, #{}},
+                {elvis_style, no_common_caveats_call, #{}}
                % your exceptional rules
            ] },
         #{ dirs => ["."],
