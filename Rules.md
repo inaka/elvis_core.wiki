@@ -248,7 +248,7 @@ Don't use a variable whose name indicates it is actually an ignored variable (i.
 
 ### No Behavior Info
 
-Don't use `behavior_info` attribute use `callback` instead.
+Don't use `behavior_info` or `behaviour_info` attribute use `callback` instead.
 
 **Options**
 
