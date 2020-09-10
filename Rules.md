@@ -37,6 +37,10 @@ In this document we present all the rules supported by `elvis`, along with the a
 - [Protocol for deps rebar](#protocol-for-deps-rebar)
 - [Old configuration format](#old-configuration-format)
 
+## How to disable rules
+
+- [Disabling rules](#disabling-rules)
+
 ### Line Length
 
 All lines should be no longer than `MaxLineLength`. Comments can be skipped.
@@ -590,6 +594,10 @@ Check the `elvis.config` doesn't have an old file format.
 ```erlang
 {elvis_project, old_configuration_format}
 ```
+
+## Disabling rules
+
+Rules (as used by you, in `elvis.config`) come in 3-element tuples (if you use options) or 2-element tuples (if you don't). To disable a rule you need to use the 3-element form and the reserved word `disable`: let's consider you want to disable rule `elvis_style:no_tabs`; you do `{elvis_style, no_tabs, disable}` and you're done!
 
 ## Example `elvis.config`
 
