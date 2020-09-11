@@ -56,8 +56,6 @@ All lines should be no longer than `MaxLineLength`. Comments can be skipped.
 
 ```erlang
 {elvis_style, line_length, #{limit => 100, skip_comments => false}}
-%% Old format
-{elvis_style, line_length, [100]}
 ```
 
 ### No Tabs
@@ -140,8 +138,6 @@ There should be a space in the position (e.g. `right` or `left`) of the operator
 
 ```erlang
 {elvis_style, operator_spaces, #{rules => [{right, ","}, {right, "++"}, {left, "++"}]}}
-%% Old format
-{elvis_style, operator_spaces, [{right, ","}, {right, "++"}, {left, "++"}]}
 ```
 
 ### Nesting Level
@@ -159,8 +155,6 @@ There shouldn't be any nested expressions that exceed the limit specified in the
 
 ```erlang
 {elvis_style, nesting_level, #{level => 3, ignore => []}}
-%% Old format
-{elvis_style, nesting_level, [3]}
 ```
 
 ### God Modules
@@ -178,9 +172,6 @@ There shouldn't be any modules that export a number of functions greater than th
 
 ```erlang
 {elvis_style, god_modules, #{limit => 25, ignore => [some_module]}}
-%% Old format
-{elvis_style, god_modules, [25]}
-{elvis_style, god_modules, [25, [some_module]]}
 ```
 
 ### No If Expression
@@ -229,8 +220,6 @@ Avoid dynamic calls (i.e. `Module:f()`, `m:Function()` or `Module:Function()`) i
 
 ```erlang
 {elvis_style, invalid_dynamic_call, #{ignore => [some_module]}}
-%% Old format
-{elvis_style, invalid_dynamic_call, [some_module]}
 ```
 
 ### Used Ignored Variable
@@ -281,8 +270,6 @@ All modules should be named according to the regular expression provided. Module
 
 ```erlang
 {elvis_style, module_naming_convention, #{regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$", ignore => []}}
-%% Old format
-{elvis_style, module_naming_convention, ["^([a-z][a-z0-9]*_?)*(_SUITE)?$", []]}}
 ```
 
 ### Function Naming Convention
@@ -545,9 +532,6 @@ Don't use `master` tag use specific tags or commits instead.
 
 Use an specific protocol for deps.
 
-**Old version**
-- this rule replaces the deprecated `git_for_deps_erlang_mk`.
-
 **Options**
 
 - `Regex :: string()`.
@@ -564,9 +548,6 @@ Use an specific protocol for deps.
 ### Protocol for deps rebar
 
 Use an specific protocol for deps.
-
-**Old version**
-- this rule replaces the deprecated `git_for_deps_rebar`.
 
 **Options**
 
