@@ -2,6 +2,8 @@
 
 In this document we present all the rules supported by `elvis`, along with the available configuration options for each one. At the end of this document we share an [example `elvis.config` file](#example-elvisconfig) you can copy-paste (in your project's root) and then tweak to your liking.
 
+Rules (starting from version 0.4.0) are identified with `(since ...)` for convenience purposes.
+
 ## Style
 
 - [Line Length](#line-length)
@@ -147,14 +149,14 @@ There shouldn't be any nested expressions that exceed the limit specified in the
 **Options**
 
 - `MaxLevel :: pos_integer().`
-  - Default `3`
+  - Default `4` (prior to [0.7.0](https://github.com/inaka/elvis_core/releases/tag/0.7.0) was `3`)
 - `Ignore :: [module()].`
   - Default `[]`
 
 **Example**
 
 ```erlang
-{elvis_style, nesting_level, #{level => 3, ignore => []}}
+{elvis_style, nesting_level, #{level => 4, ignore => []}}
 ```
 
 ### God Modules
@@ -282,6 +284,8 @@ All functions should be named according to the regular expression provided. Some
   - Default `"^([a-z][a-z0-9]*_?)*(_SUITE)?$"`.
 - `IgnoreModules :: [module()]`.
   - Default `[]`.
+- `IgnoreModulesAndModuleFunctions :: [module() | {module(), function()}]`. (since [0.6.0](https://github.com/inaka/elvis_core/releases/tag/0.6.0))
+  - Default `[]`.
 
 **Example**
 
@@ -311,7 +315,7 @@ All variables should be named according to the regular expression provided. Some
 Every module that implements an OTP behavior in the following list should have a `state` record and a `state()` type:
 
 - `gen_server`
-- `gen_event`
+- `gen_event` (since [0.7.0](https://github.com/inaka/elvis_core/releases/tag/0.7.0))
 - `gen_fsm`
 - `supervisor_bridge`
 
@@ -429,6 +433,7 @@ Specifies an upper bound on function **line** length. Lines that are comments an
 ```
 
 ### No call
+(since [0.4.0](https://github.com/inaka/elvis_core/releases/tag/0.4.0))
 
 This and the following two rules - [No debug call](#no-debug-call) and [No Common Caveats](#no-common-caveats) all raise warnings when certain functions are called.  This rule is used internally to implement the others and on its own makes no checks on your code (the default `no_call_functions` list is empty).  However, it is a convenient place to add your own list of calls to avoid (especially calls to third party libraries, where you can't just deprecate undesired functions).
 
@@ -468,7 +473,7 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 ```
 
 ### No Common Caveats
-
+(since [0.4.0](https://github.com/inaka/elvis_core/releases/tag/0.4.0))
 The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" options that have entirely equivalent (efficient) alternatives.
 
 **Options**
