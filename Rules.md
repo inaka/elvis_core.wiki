@@ -2,7 +2,7 @@
 
 In this document we present all the rules supported by `elvis`, along with the available configuration options for each one. At the end of this document we share an [example `elvis.config` file](#example-elvisconfig) you can copy-paste (in your project's root) and then tweak to your liking.
 
-Rules (starting from version 0.4.0) are identified with `(since ...)` for convenience purposes.
+Rules, and other important changes, like new options (starting from version 0.4.0) are identified with `(since ...)` for convenience purposes.
 
 ## Style
 
