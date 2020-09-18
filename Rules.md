@@ -516,7 +516,7 @@ Don't use `master` tag use specific tags or commits instead.
 **Example**
 
 ```erlang
-{elvis_project, no_deps_master_erlang_mk, #{ignore => [some_module]}}
+{elvis_project, no_deps_master_erlang_mk, #{ignore => []}}
 ```
 
 ### No deps master rebar
@@ -531,7 +531,7 @@ Don't use `master` tag use specific tags or commits instead.
 **Example**
 
 ```erlang
-{elvis_project, no_deps_master_rebar, #{ignore => [some_module]}}
+{elvis_project, no_deps_master_rebar, #{ignore => []}}
 ```
 
 ### Protocol for deps erlang.mk
@@ -541,14 +541,14 @@ Use an specific protocol for deps.
 **Options**
 
 - `Regex :: string()`.
-  - Default `https://.*`.
+  - Default `(https://.*|[0-9]+([.][0-9]+)*)`.
 - `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
 
 ```erlang
-{elvis_project, protocol_for_deps_erlang_mk, #{regex => "https://.*", ignore => [some_module]}}
+{elvis_project, protocol_for_deps_erlang_mk, #{regex => "(https://.*|[0-9]+([.][0-9]+)*)", ignore => []}}
 ```
 
 ### Protocol for deps rebar
@@ -558,14 +558,14 @@ Use an specific protocol for deps.
 **Options**
 
 - `Regex :: string()`.
-  - Default `https://.*`.
+  - Default `(https://.*|[0-9]+([.][0-9]+)*)`.
 - `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
 
 ```erlang
-{elvis_project, protocol_for_deps_rebar, #{regex => "https://.*", ignore => [some_module]}}
+{elvis_project, protocol_for_deps_rebar, #{regex => "(https://.*|[0-9]+([.][0-9]+)*)", ignore => []}}
 ```
 
 ### Old configuration format
