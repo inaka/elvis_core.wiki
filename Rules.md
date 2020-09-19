@@ -45,11 +45,11 @@ Rules, and other important changes, like new options (starting from version 0.4.
 
 ### Line Length
 
-All lines should be no longer than `MaxLineLength`. Comments can be skipped.
+No line should be longer than `Limit`. Comments can be skipped.
 
 **Options**
 
-- `MaxLineLength :: pos_integer().`
+- `Limit :: pos_integer().`
   - Default `100`
 - `SkipComments :: boolean().`
   - Default `false`
@@ -62,7 +62,7 @@ All lines should be no longer than `MaxLineLength`. Comments can be skipped.
 
 ### No Tabs
 
-There should be no lines that contains tabs instead of spaces.
+There should be no lines that contain tabs instead of spaces.
 
 **Options**
 
@@ -113,7 +113,7 @@ Macro names should only contain upper-case alphanumeric characters.
 
 ### Macro Module Names
 
-Macros should not be used in dynamic calls, either in the module position (i.e. `?SOME_MACRO:function_name()`) or the function position (i.e. `module_name:?FUNCTION()`). An exception is the usage of the `?MODULE` macro in the module position.
+Macros should not be used in dynamic calls, either in the module position (i.e. `?SOME_MACRO:function_name()`) or the function position (i.e. `module_name:?FUNCTION()`). An exception to this is the usage of the `?MODULE` macro in the module position.
 
 **Options**
 
@@ -129,11 +129,11 @@ Macros should not be used in dynamic calls, either in the module position (i.e. 
 
 ### Operator Spaces
 
-There should be a space in the position (e.g. `right` or `left`) of the operators specified. The operator can actually be any string, but the default configuration for this rule is
+There should be a space in the position (e.g. `right` or `left`) of the operators specified. The operator can be any string.
 
 **Options**
 
-- `SpaceSpecs :: [{right | left, string()}].`
+- `Rules :: [{right | left, string()}].`
   - Default `[{right, ","}, {right, "++"}, {left, "++"}]`
 
 **Example**
@@ -144,13 +144,13 @@ There should be a space in the position (e.g. `right` or `left`) of the operator
 
 ### Nesting Level
 
-There shouldn't be any nested expressions that exceed the limit specified in the configuration. Modules can be ignored.
+There shouldn't be any nested expressions that exceeds the specified level. Modules can be ignored.
 
 **Options**
 
-- `MaxLevel :: pos_integer().`
+- `Level :: pos_integer().`
   - Default `4` (prior to [0.7.0](https://github.com/inaka/elvis_core/releases/tag/0.7.0) was `3`)
-- `Ignore :: [module()].`
+- `IgnoreModules :: [module()].`
   - Default `[]`
 
 **Example**
@@ -161,11 +161,11 @@ There shouldn't be any nested expressions that exceed the limit specified in the
 
 ### God Modules
 
-There shouldn't be any modules that export a number of functions greater than the limit specified in the configuration.
+There shouldn't be any modules that export a number of functions greater than the specified limit. Modules can be ignored.
 
 **Options**
 
-- `MaxExportedFuns :: non_neg_integer().`
+- `Limit :: non_neg_integer().`
   - Default `25`
 - `IgnoreModules :: [module()].`
   - Default `[]`
@@ -194,7 +194,7 @@ There shouldn't be any modules that export a number of functions greater than th
 
 ### No Nested try...catch Blocks
 
-`try...catch` expressions shouldn't be nested. In the case there is a piece of code that can raise many possible exceptions, there should be only one `try...catch` block with guards for the different exceptions, or those exceptions should be handled somewhere else.
+`try...catch` expressions shouldn't be nested. In case there is a piece of code that can raise different exceptions, there should be only one `try...catch` block with guards for the different exceptions, or those exceptions should be handled somewhere else.
 
 **Options**
 
@@ -243,7 +243,7 @@ Don't use a variable whose name indicates it is actually an ignored variable (i.
 
 ### No Behavior Info
 
-Don't use `behavior_info` or `behaviour_info` attribute use `callback` instead.
+Don't use attributes `behavior_info` or `behaviour_info`; use `callback` instead.
 
 **Options**
 
@@ -312,7 +312,7 @@ All variables should be named according to the regular expression provided. Some
 
 ### State Record and Type
 
-Every module that implements an OTP behavior in the following list should have a `state` record and a `state()` type:
+Every module that implements an OTP behavior in the following list should have a `state` record (`#state{}`) and a `state` type (`type()`):
 
 - `gen_server`
 - `gen_event` (since [0.7.0](https://github.com/inaka/elvis_core/releases/tag/0.7.0))
@@ -333,10 +333,10 @@ Every module that implements an OTP behavior in the following list should have a
 
 ### No Spec With Records
 
-Don't use record in `spec`s, use a type that maps to the record instead. For example don't do:
+Don't use records in `-spec(_).`s; use types that map to records instead.
 
 ```erlang
-%% Don't
+%% Don't do
 -spec some_function(#rec{}) -> ok.
 
 %% Do
@@ -383,7 +383,7 @@ Some modules can be ignored.
 
 ### Max Module Length
 
-Specifies an upper bound on module file **line** length. It is possible to add exceptions for specific modules by adding them to the `ignore` list. Lines that are comments and/or whitespace can be included or excluded from the line count.
+This specifies an upper bound on module file **line** length. It is possible to add exceptions, for specific modules, by adding them to the `ignore` list. Lines that are comments and/or whitespace can be either included or excluded from the line count.
 
 **Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
 
@@ -408,7 +408,7 @@ Specifies an upper bound on module file **line** length. It is possible to add e
 
 ### Max Function Length
 
-Specifies an upper bound on function **line** length. Lines that are comments and/or whitespace can be included or excluded from the line count.
+This specifies an upper bound on function **line** length. Lines that are comments and/or whitespace can be either included or excluded from the line count.
 
 **Options**
 
@@ -435,15 +435,15 @@ Specifies an upper bound on function **line** length. Lines that are comments an
 ### No call
 (since [0.4.0](https://github.com/inaka/elvis_core/releases/tag/0.4.0))
 
-This and the following two rules - [No debug call](#no-debug-call) and [No Common Caveats](#no-common-caveats) all raise warnings when certain functions are called.  This rule is used internally to implement the others and on its own makes no checks on your code (the default `no_call_functions` list is empty).  However, it is a convenient place to add your own list of calls to avoid (especially calls to third party libraries, where you can't just deprecate undesired functions).
+This and the following two rules - [No debug call](#no-debug-call) and [No Common Caveats](#no-common-caveats) - raise warnings when certain functions are called.  This rule is used internally to implement the others and on its own makes no checks on your code (the default `no_call_functions` list is empty).  However, it is a convenient place to add your own list of calls to avoid (especially calls to third party libraries, where you can't just deprecate undesired functions).
 
 **Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
 
 **Options**
 
-- `ignore :: [module()]`.
+- `IgnoreModules :: [module()]`.
   - Default `[]`.
-- `no_call_functions :: [{module(), function(), arity()} | {module(), function()}]`.
+- `NoCallFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[]`.
 
 **Examples**
@@ -458,9 +458,9 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 
 **Options**
 
-- `ignore :: [module()]`.
+- `IgnoreModules :: [module()]`.
   - Default `[]`.
-- `debug_functions :: [{module(), function(), arity()} | {module(), function()}]`.
+- `DebugFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}]`.
 
 **Examples**
@@ -475,13 +475,13 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 ### No Common Caveats
 (since [0.4.0](https://github.com/inaka/elvis_core/releases/tag/0.4.0))
 
-The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" options that have entirely equivalent (efficient) alternatives.
+The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" functions that have entirely equivalent (efficient) alternatives.
 
 **Options**
 
-- `ignore :: [module()]`.
+- `IgnoreModules :: [module()]`.
   - Default `[]`.
-- `caveat_functions :: [{module(), function(), arity()} | {module(), function()}]`.
+- `CaveatFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[{timer, send_after,2},
                {timer, send_after,3},
                {timer, send_interval,2},
@@ -506,7 +506,7 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 
 ### No deps master erlang.mk
 
-Don't use `master` tag use specific tags or commits instead.
+Don't use branch `master` as the origin of your dependency; use specific tags - or commits - instead.
 
 **Options**
 
@@ -521,7 +521,7 @@ Don't use `master` tag use specific tags or commits instead.
 
 ### No deps master rebar
 
-Don't use `master` tag use specific tags or commits instead.
+Don't use branch `master` as the origin of your dependency; use specific tags - or commits - instead.
 
 **Options**
 
@@ -536,7 +536,7 @@ Don't use `master` tag use specific tags or commits instead.
 
 ### Protocol for deps erlang.mk
 
-Use an specific protocol for deps.
+Use a specific protocol for `deps`.
 
 **Options**
 
@@ -553,7 +553,7 @@ Use an specific protocol for deps.
 
 ### Protocol for deps rebar
 
-Use an specific protocol for deps.
+Use a specific protocol for `deps`.
 
 **Options**
 
@@ -570,7 +570,7 @@ Use an specific protocol for deps.
 
 ### Old configuration format
 
-Check the `elvis.config` doesn't have an old file format.
+Checks the `elvis.config` doesn't have an old file format.
 
 **Options**
 
