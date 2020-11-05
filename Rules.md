@@ -1,8 +1,8 @@
 # Rules
 
-In this document we present all the rules supported by `elvis`, along with the available configuration options for each one. At the end of this document we share an [example `elvis.config` file](#example-elvisconfig) you can copy-paste (in your project's root) and then tweak to your liking.
+In this document, we present all the rules supported by `elvis` and the available configuration options for each one. At the end of this document, we share an [example `elvis.config` file](#example-elvisconfig) you can copy-paste (in your project's root) and then tweak to your liking.
 
-Rules, and other important changes, like new options (starting from version 0.4.0) are identified with `(since ...)` for convenience purposes.
+Rules and other significant changes, like new options (starting from version `0.4.0`), are identified with `(since ...)` for convenience purposes.
 
 ## Style
 
@@ -24,7 +24,7 @@ Rules, and other important changes, like new options (starting from version 0.4.
 - [Variable Naming Convention](#variable-naming-convention)
 - [State Record and Type](#state-record-and-type)
 - [No Spec With Records](#no-spec-with-records)
-- [DRY: Don't Repeat Youself](#dry)
+- [DRY: Don't Repeat Yourself](#dry)
 - [Max Module Line Length](#max-module-length)
 - [Max Function Line Length](#max-function-length)
 - [No call](#no-call)
@@ -51,12 +51,12 @@ Per-module rules can also be configured using attribute `-elvis(_).`, with the s
 -elvis([{elvis_style, no_nested_try_catch}]).
 ```
 
-**Note**: a single attribute with a list of rules is _the same_ as multiples attributes with a list of rules each - the rules are "merged" - as in:
+**Note**: a single attribute with a list of rules is _the same_ as multiples attribute with a list of rules each - the rules are "merged" - as in:
 ```erlang
 -elvis([{elvis_style, no_behavior_info, #{}}, {elvis_style, no_nested_try_catch}]).
 ```
 
-The `ignore` attribute, in this case, has limited value, since it'll be ignored for "other" modules. You can always play with the following, but results may not be surprising.
+In this case, the `ignore` attribute has limited value since it'll be ignored for "other" modules. You can always play with the following, but results may not be surprising.
 ```erlang
 -module(mymodule).
 -elvis([{elvis_style, nesting_level, #{level => 4, ignore => [mymodule]}}]).
@@ -65,9 +65,9 @@ The `ignore` attribute, in this case, has limited value, since it'll be ignored 
 
 ## beam_files
 
-Certain rules (signaled with "Works on `.beam` file? Yes!") allow you to perform analysis directly on beam files (instead of source code). 
+Specific rules (signaled with "Works on `.beam` file? Yes!") allow you to perform analysis directly on beam files (instead of source code). 
 
-Though this analysis may be useful for pin-pointing certain elements, beware that, e.g., reported line numbers will most surely not correspond with those in the source file.
+Though this analysis may be useful for pin-pointing certain elements, beware that, e.g., reported line numbers would most surely not correspond with those in the source file.
 
 ## Style
 
@@ -157,7 +157,7 @@ Macros should not be used in dynamic calls, either in the module position (i.e. 
 
 ### Operator Spaces
 
-There should be a space in the position (e.g. `right` or `left`) of the operators specified. The operator can be any string.
+There should be a space in the position (e.g., `right` or `left`) of the operators specified. The operator can be any string.
 
 **Options**
 
@@ -172,7 +172,7 @@ There should be a space in the position (e.g. `right` or `left`) of the operator
 
 ### Nesting Level
 
-There shouldn't be any nested expressions that exceeds the specified level.
+There shouldn't be any nested expressions that exceed the specified level.
 
 > Works on `.beam` file? Yes!
 
@@ -250,7 +250,7 @@ Avoid dynamic calls (i.e. `Module:f()`, `m:Function()` or `Module:Function()`) i
 
 ### Used Ignored Variable
 
-Don't use a variable whose name indicates it is actually an ignored variable (i.e. it starts with an underscore `_Var`).
+Don't use a variable whose name indicates it is actually an ignored variable (i.e., it starts with an underscore `_Var`).
 
 > Works on `.beam` file? Yes!
 
@@ -383,7 +383,7 @@ Don't use records in `-spec(_).`s; use types that map to records instead.
 
 The *Don't Repeat Yourself* ([DRY](http://en.wikipedia.org/wiki/Don't_repeat_yourself)) rule checks if there is repeated code within a module. A piece of code is considered repeated or duplicated when its structure can be found in at least another piece of code in the same module.
 
-The `min_complexity` option determines the level of complexity a structure should have in order to be considered as repeated. For example, a simple list concatenation of two variables (i.e. `X ++ Y`) is a fairly simple expression that could be used any number of times within a module, but it wouldn't be correct to report it as repeated code. Only more complex expressions like an entire `case` structure would qualify as repeated code when all its clauses have the exact same code.
+The `min_complexity` option determines the level of complexity a structure should have to be considered as repeated. For example, a simple list concatenation of two variables (i.e., `X ++ Y`) is a fairly simple expression that could be used any number of times within a module. Still, it wouldn't be correct to report it as repeated code. Only more complex expressions like an entire `case` structure would qualify as repeated code when all its clauses have the exact same code.
 
 It's possible to tune the `min_complexity` parameter to what you consider correct by performing a trial and error process of setting a value and checking what `elvis` reports and repeat.
 
@@ -451,7 +451,7 @@ This specifies an upper bound on function **line** length. Lines that are commen
 ### No call
 (since [0.4.0](https://github.com/inaka/elvis_core/releases/tag/0.4.0))
 
-This and the following two rules - [No debug call](#no-debug-call) and [No Common Caveats](#no-common-caveats) - raise warnings when certain functions are called.  This rule is used internally to implement the others and on its own makes no checks on your code (the default `no_call_functions` list is empty).  However, it is a convenient place to add your own list of calls to avoid (especially calls to third party libraries, where you can't just deprecate undesired functions).
+This and the following two rules - [No debug call](#no-debug-call) and [No Common Caveats](#no-common-caveats) - raise warnings when certain functions are called.  This rule is used internally to implement the others and, on its own, makes no checks on your code (the default `no_call_functions` list is empty).  However, it is a convenient place to add your own list of calls to avoid (especially calls to third party libraries, where you can't just deprecate undesired functions).
 
 **Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
 
@@ -488,7 +488,7 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 ### No Common Caveats
 (since [0.4.0](https://github.com/inaka/elvis_core/releases/tag/0.4.0))
 
-The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" functions that have entirely equivalent (efficient) alternatives.
+The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" functions with entirely equivalent (efficient) alternatives.
 
 **Options**
 
@@ -580,7 +580,7 @@ Checks the `elvis.config` doesn't have an old file format.
 
 ## Disabling rules
 
-Rules (as used by you, in `elvis.config`) come in 3-element tuples (if you use options) or 2-element tuples (if you don't). To disable a rule you need to use the 3-element form and the reserved word `disable`: let's consider you want to disable rule `elvis_text_style:no_tabs`; you do `{elvis_text_style, no_tabs, disable}` and you're done!
+Rules (as used by you, in `elvis.config`) come in 3-element tuples (if you use options) or 2-element tuples (if you don't). To disable a rule, you need to use the 3-element form and the reserved word `disable`: let's consider you want to disable rule `elvis_text_style:no_tabs`; you do `{elvis_text_style, no_tabs, disable}`, and you're done!
 
 ### The "ignore" option
 
