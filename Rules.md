@@ -63,6 +63,8 @@ The `ignore` attribute, in this case, has limited value, since it'll be ignored 
 ...
 ```
 
+## Style
+
 ### Line Length
 
 No line should be longer than `Limit`. Comments can be skipped.
