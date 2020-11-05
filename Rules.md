@@ -608,6 +608,20 @@ Checks the `elvis.config` doesn't have an old file format.
 
 Rules (as used by you, in `elvis.config`) come in 3-element tuples (if you use options) or 2-element tuples (if you don't). To disable a rule you need to use the 3-element form and the reserved word `disable`: let's consider you want to disable rule `elvis_style:no_tabs`; you do `{elvis_style, no_tabs, disable}` and you're done!
 
+### The "ignore" option
+
+Module-level rules implement a generic ignore mechanism that allows skipping analysis in elements of your choice.
+It suffices to add the `ignore` list to your rules, as per the example below.
+```erlang
+-elvis([{elvis_style, invalid_dynamic_call, #{ ignore => [elvis_core]}}]).
+-elvis([{elvis_style, no_debug_call, #{ ignore => [elvis_result, elvis_utils]}}]).
+```
+
+You can add the exceptions using the following syntax:
+* whole module: `ignore => [mod]`
+* same name functions: `ignore => [{mod, fun}]` (available for **`elvis_style`-based rules only**)
+* module, function and arity: `ignore => [{mod, fun, arity}]` (available for **`elvis_style`-based rules only**)
+
 ## Example `elvis.config`
 
 ```erlang
