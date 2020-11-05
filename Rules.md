@@ -67,7 +67,7 @@ The `ignore` attribute, in this case, has limited value, since it'll be ignored 
 
 Certain rules (signaled with "Works on `.beam` file? Yes!") allow you to perform analysis directly on beam files (instead of source code). 
 
-Though this analysis may be useful for pin-pointing certain elements, beware that, e.g., reported line numbers will most surely not corresponding to those in the source file.
+Though this analysis may be useful for pin-pointing certain elements, beware that, e.g., reported line numbers will most surely not correspond with those in the source file.
 
 ## Style
 
@@ -174,7 +174,7 @@ There should be a space in the position (e.g. `right` or `left`) of the operator
 
 There shouldn't be any nested expressions that exceeds the specified level.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -208,7 +208,7 @@ Works on `.beam` file? Yes!
 
 `if` expressions shouldn't be used.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -226,7 +226,7 @@ Works on `.beam` file? Yes!
 
 `try...catch` expressions shouldn't be nested. In case there is a piece of code that can raise different exceptions, there should be only one `try...catch` block with guards for the different exceptions, or those exceptions should be handled somewhere else.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Example**
 
@@ -240,7 +240,7 @@ Works on `.beam` file? Yes!
 
 Avoid dynamic calls (i.e. `Module:f()`, `m:Function()` or `Module:Function()`) in modules where no `callback` attribute is defined.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Example**
 
@@ -252,7 +252,7 @@ Works on `.beam` file? Yes!
 
 Don't use a variable whose name indicates it is actually an ignored variable (i.e. it starts with an underscore `_Var`).
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Example**
 
@@ -282,7 +282,7 @@ Don't use attributes `behavior_info` or `behaviour_info`; use `callback` instead
 
 All modules should be named according to the regular expression provided.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -299,7 +299,7 @@ Works on `.beam` file? Yes!
 
 All functions should be named according to the regular expression provided.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -316,7 +316,7 @@ Works on `.beam` file? Yes!
 
 All variables should be named according to the regular expression provided.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -338,7 +338,7 @@ Every module that implements an OTP behavior in the following list should have a
 - `gen_fsm`
 - `supervisor_bridge`
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -365,7 +365,7 @@ Don't use records in `-spec(_).`s; use types that map to records instead.
 -spec some_function(rec()) -> ok.
 ```
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -387,7 +387,7 @@ The `min_complexity` option determines the level of complexity a structure shoul
 
 It's possible to tune the `min_complexity` parameter to what you consider correct by performing a trial and error process of setting a value and checking what `elvis` reports and repeat.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -470,7 +470,7 @@ This and the following two rules - [No debug call](#no-debug-call) and [No Commo
 
 Don't leave debugging function calls such as `io:format` or `ct:pal` in your source code.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -593,7 +593,7 @@ It suffices to add the `ignore` list to your rules, as per the example below.
 
 You can add the exceptions using the following syntax:
 * whole module: `ignore => [mod]`
-* same name functions: `ignore => [{mod, fun}]` (available for **`elvis_style`-based rules only**)
+* functions (by name only): `ignore => [{mod, fun}]` (available for **`elvis_style`-based rules only**)
 * module, function and arity: `ignore => [{mod, fun, arity}]` (available for **`elvis_style`-based rules only**)
 
 ## Example `elvis.config`
