@@ -385,7 +385,7 @@ The *Don't Repeat Yourself* ([DRY](http://en.wikipedia.org/wiki/Don't_repeat_you
 
 The `min_complexity` option determines the level of complexity a structure should have to be considered as repeated. For example, a simple list concatenation of two variables (i.e., `X ++ Y`) is a fairly simple expression that could be used any number of times within a module. Still, it wouldn't be correct to report it as repeated code. Only more complex expressions like an entire `case` structure would qualify as repeated code when all its clauses have the exact same code.
 
-It's possible to tune the `min_complexity` parameter to what you consider correct by performing a trial and error process of setting a value and checking what `elvis` reports and repeat.
+It's possible to tune the `min_complexity` parameter to what you consider correct by performing a trial and error process of setting a value, checking what `elvis` reports, and repeating.
 
 > Works on `.beam` file? Yes!
 
@@ -580,7 +580,7 @@ Checks the `elvis.config` doesn't have an old file format.
 
 ## Disabling rules
 
-Rules (as used by you, in `elvis.config`) come in 3-element tuples (if you use options) or 2-element tuples (if you don't). To disable a rule, you need to use the 3-element form and the reserved word `disable`: let's consider you want to disable rule `elvis_text_style:no_tabs`; you do `{elvis_text_style, no_tabs, disable}`, and you're done!
+Rules (as used by you, in `elvis.config`) come in 3-element tuples (if you use options) or 2-element tuples (if you don't). To disable a rule, you need to use the 3-element form, and the reserved word `disable`: let's consider you want to disable rule `elvis_text_style:no_tabs`; you do `{elvis_text_style, no_tabs, disable}`, and you're done!
 
 ### The "ignore" option
 
