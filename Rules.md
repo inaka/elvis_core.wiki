@@ -79,7 +79,7 @@ No line should be longer than `Limit`. Comments can be skipped.
 **Example**
 
 ```erlang
-{elvis_style, line_length, #{limit => 100, skip_comments => false}}
+{elvis_text_style, line_length, #{limit => 100, skip_comments => false}}
 ```
 
 ### No Tabs
@@ -93,9 +93,9 @@ There should be no lines that contain tabs instead of spaces.
 **Example**
 
 ```erlang
-{elvis_style, no_tabs}
+{elvis_text_style, no_tabs}
 %% or
-{elvis_style, no_tabs, #{}}
+{elvis_text_style, no_tabs, #{}}
 ```
 
 ### No Trailing Whitespace
@@ -110,11 +110,11 @@ There should be no lines that end with whitespace characters.
 **Example**
 
 ```erlang
-{elvis_style, no_trailing_whitespace, #{ignore_empty_lines => true}}
+{elvis_text_style, no_trailing_whitespace, #{ignore_empty_lines => true}}
 %% or
-{elvis_style, no_trailing_whitespace, #{ignore_empty_lines => false}}
+{elvis_text_style, no_trailing_whitespace, #{ignore_empty_lines => false}}
 %% or (equivalently to 'false')
-{elvis_style, no_trailing_whitespace}
+{elvis_text_style, no_trailing_whitespace}
 ```
 
 ### Macro Names
@@ -605,7 +605,7 @@ Checks the `elvis.config` doesn't have an old file format.
 
 ## Disabling rules
 
-Rules (as used by you, in `elvis.config`) come in 3-element tuples (if you use options) or 2-element tuples (if you don't). To disable a rule you need to use the 3-element form and the reserved word `disable`: let's consider you want to disable rule `elvis_style:no_tabs`; you do `{elvis_style, no_tabs, disable}` and you're done!
+Rules (as used by you, in `elvis.config`) come in 3-element tuples (if you use options) or 2-element tuples (if you don't). To disable a rule you need to use the 3-element form and the reserved word `disable`: let's consider you want to disable rule `elvis_text_style:no_tabs`; you do `{elvis_text_style, no_tabs, disable}` and you're done!
 
 ### The "ignore" option
 
