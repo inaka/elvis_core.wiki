@@ -63,6 +63,12 @@ The `ignore` attribute, in this case, has limited value, since it'll be ignored 
 ...
 ```
 
+## beam_files
+
+Certain rules (signaled with "Works on `.beam` file? Yes!") allow you to perform analysis directly on beam files (instead of source code). 
+
+Though this analysis may be useful for pin-pointing certain elements, beware that, e.g., reported line numbers will most surely not corresponding to those in the source file.
+
 ## Style
 
 ### Line Length
@@ -166,41 +172,43 @@ There should be a space in the position (e.g. `right` or `left`) of the operator
 
 ### Nesting Level
 
-There shouldn't be any nested expressions that exceeds the specified level. Modules can be ignored.
+There shouldn't be any nested expressions that exceeds the specified level.
+
+Works on `.beam` file? Yes!
 
 **Options**
 
 - `Level :: pos_integer().`
   - Default `4` (prior to [0.7.0](https://github.com/inaka/elvis_core/releases/tag/0.7.0) was `3`)
-- `IgnoreModules :: [module()].`
-  - Default `[]`
 
 **Example**
 
 ```erlang
-{elvis_style, nesting_level, #{level => 4, ignore => []}}
+{elvis_style, nesting_level, #{level => 4}}
 ```
 
 ### God Modules
 
-There shouldn't be any modules that export a number of functions greater than the specified limit. Modules can be ignored.
+There shouldn't be any modules that export a number of functions greater than the specified limit.
+
+Works on `.beam` file? Yes!
 
 **Options**
 
 - `Limit :: non_neg_integer().`
   - Default `25`
-- `IgnoreModules :: [module()].`
-  - Default `[]`
 
 **Example**
 
 ```erlang
-{elvis_style, god_modules, #{limit => 25, ignore => [some_module]}}
+{elvis_style, god_modules, #{limit => 25}}
 ```
 
 ### No If Expression
 
 `if` expressions shouldn't be used.
+
+Works on `.beam` file? Yes!
 
 **Options**
 
@@ -218,49 +226,40 @@ There shouldn't be any modules that export a number of functions greater than th
 
 `try...catch` expressions shouldn't be nested. In case there is a piece of code that can raise different exceptions, there should be only one `try...catch` block with guards for the different exceptions, or those exceptions should be handled somewhere else.
 
-**Options**
-
-- `IgnoreModules :: [module()].`
-  - Default `[]`
+Works on `.beam` file? Yes!
 
 **Example**
 
 ```erlang
 {elvis_style, no_nested_try_catch}
 %% or
-{elvis_style, no_nested_try_catch, #{ignore => []}}
+{elvis_style, no_nested_try_catch, #{}}
 ```
 
 ### Invalid Dynamic Calls
 
 Avoid dynamic calls (i.e. `Module:f()`, `m:Function()` or `Module:Function()`) in modules where no `callback` attribute is defined.
 
-**Options**
-
-- `IgnoreModules :: [module()].`
-  - Default `[]`
+Works on `.beam` file? Yes!
 
 **Example**
 
 ```erlang
-{elvis_style, invalid_dynamic_call, #{ignore => [some_module]}}
+{elvis_style, invalid_dynamic_call, #{}}
 ```
 
 ### Used Ignored Variable
 
 Don't use a variable whose name indicates it is actually an ignored variable (i.e. it starts with an underscore `_Var`).
 
-**Options**
-
-- `IgnoreModules :: [module()].`
-  - Default `[]`
+Works on `.beam` file? Yes!
 
 **Example**
 
 ```erlang
 {elvis_style, used_ignored_variable}
 %% or
-{elvis_style, used_ignored_variable, #{ignore => []}}
+{elvis_style, used_ignored_variable, #{}}
 ```
 
 ### No Behavior Info
@@ -281,55 +280,53 @@ Don't use attributes `behavior_info` or `behaviour_info`; use `callback` instead
 
 ### Module Naming Convention
 
-All modules should be named according to the regular expression provided. Modules in the list of ignored modules will not be analyzed.
+All modules should be named according to the regular expression provided.
+
+Works on `.beam` file? Yes!
 
 **Options**
 
 - `Regex :: string()`.
   - Default `"^([a-z][a-z0-9]*_?)*(_SUITE)?$"`.
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
 
 **Example**
 
 ```erlang
-{elvis_style, module_naming_convention, #{regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$", ignore => []}}
+{elvis_style, module_naming_convention, #{regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$"}}
 ```
 
 ### Function Naming Convention
 
-All functions should be named according to the regular expression provided. Some modules can be ignored.
+All functions should be named according to the regular expression provided.
+
+Works on `.beam` file? Yes!
 
 **Options**
 
 - `Regex :: string()`.
   - Default `"^([a-z][a-z0-9]*_?)*(_SUITE)?$"`.
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
-- `IgnoreModulesAndModuleFunctions :: [module() | {module(), function()}]`. (since [0.6.0](https://github.com/inaka/elvis_core/releases/tag/0.6.0))
-  - Default `[]`.
 
 **Example**
 
 ```erlang
-{elvis_style, function_naming_convention, #{regex => "^([a-z][a-z0-9]*_?)*$", ignore => []}}
+{elvis_style, function_naming_convention, #{regex => "^([a-z][a-z0-9]*_?)*$"}}
 ```
 
 ### Variable Naming Convention
 
-All variables should be named according to the regular expression provided. Some modules can be ignored.
+All variables should be named according to the regular expression provided.
+
+Works on `.beam` file? Yes!
 
 **Options**
 
 - `Regex :: string()`.
   - Default `"^_?([A-Z][0-9a-zA-Z]*)$"`.
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
 
 **Example**
 
 ```erlang
-{elvis_style, variable_naming_convention, #{regex => "^_?([A-Z][0-9a-zA-Z]*)$", ignore => []}}
+{elvis_style, variable_naming_convention, #{regex => "^_?([A-Z][0-9a-zA-Z]*)$"}}
 ```
 
 ### State Record and Type
@@ -340,6 +337,8 @@ Every module that implements an OTP behavior in the following list should have a
 - `gen_event` (since [0.7.0](https://github.com/inaka/elvis_core/releases/tag/0.7.0))
 - `gen_fsm`
 - `supervisor_bridge`
+
+Works on `.beam` file? Yes!
 
 **Options**
 
@@ -366,6 +365,8 @@ Don't use records in `-spec(_).`s; use types that map to records instead.
 -spec some_function(rec()) -> ok.
 ```
 
+Works on `.beam` file? Yes!
+
 **Options**
 
 - None.
@@ -386,26 +387,24 @@ The `min_complexity` option determines the level of complexity a structure shoul
 
 It's possible to tune the `min_complexity` parameter to what you consider correct by performing a trial and error process of setting a value and checking what `elvis` reports and repeat.
 
-Some modules can be ignored.
+Works on `.beam` file? Yes!
 
 **Options**
 
 - `MinComplexity :: non_neg_integer()`.
   - Default `10`.
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
 
 **Example**
 
 ```erlang
 {elvis_style, dont_repeat_yourself}
 %% or
-{elvis_style, dont_repeat_yourself, #{min_complexity => 10, ignore => []}}
+{elvis_style, dont_repeat_yourself, #{min_complexity => 10}}
 ```
 
 ### Max Module Length
 
-This specifies an upper bound on module file **line** length. It is possible to add exceptions, for specific modules, by adding them to the `ignore` list. Lines that are comments and/or whitespace can be either included or excluded from the line count.
+This specifies an upper bound on module file **line** length. Lines that are comments and/or whitespace can be either included or excluded from the line count.
 
 **Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
 
@@ -413,8 +412,6 @@ This specifies an upper bound on module file **line** length. It is possible to 
 
 - `MaxLength :: non_neg_integer()`.
   - Default `500`.
-- `Ignore :: [module()]`.
-  - Default `[]`.
 - `CountComments :: boolean()`
   - Default `false`
 - `CountWhitespace :: boolean()`
@@ -425,7 +422,7 @@ This specifies an upper bound on module file **line** length. It is possible to 
 ```erlang
 {elvis_style, max_module_length}
 %% or
-{elvis_style, max_module_length, #{max_length => 500, ignore => [], count_comments => false, count_whitespace => false}}.
+{elvis_style, max_module_length, #{max_length => 500, count_comments => false, count_whitespace => false}}.
 ```
 
 ### Max Function Length
@@ -440,8 +437,6 @@ This specifies an upper bound on function **line** length. Lines that are commen
   - Default `false`
 - `CountWhitespace :: boolean()`
   - Default `false`
-- `IgnoreFunctions :: [{module(), function(), arity()}]`
-  - Default `[]`
 
 **Example**
 
@@ -462,25 +457,23 @@ This and the following two rules - [No debug call](#no-debug-call) and [No Commo
 
 **Options**
 
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
 - `NoCallFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[]`.
 
 **Examples**
 
 ```erlang
-{elvis_style, no_call, #{ignore => [], no_call_functions => []}}.
+{elvis_style, no_call, #{no_call_functions => []}}.
 ```
 
 ### No debug call
 
 Don't leave debugging function calls such as `io:format` or `ct:pal` in your source code.
 
+Works on `.beam` file? Yes!
+
 **Options**
 
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
 - `DebugFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}]`.
 
@@ -489,8 +482,7 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 ```erlang
 {elvis_style, no_debug_call}
 %% or
-{elvis_style, no_debug_call, #{ignore => [],
-                               debug_functions => [{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}]}}.
+{elvis_style, no_debug_call, #{debug_functions => [{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}]}}.
 ```
 
 ### No Common Caveats
@@ -500,8 +492,6 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 
 **Options**
 
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
 - `CaveatFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
    - Default `[{timer, send_after,2},
                {timer, send_after,3},
@@ -517,8 +507,7 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 ```erlang
 {elvis_style, no_common_caveats_call}
 %% or
-{elvis_style, no_common_caveats_call, #{ignore => [],
-                                        caveat_functions => [{timer, send_after,2},
+{elvis_style, no_common_caveats_call, #{caveat_functions => [{timer, send_after,2},
                                                              {timer, send_after,3},
                                                              {timer, send_interval,2},
                                                              {timer, send_interval,3},
@@ -529,30 +518,20 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 
 Don't use branch `master` as the origin of your dependency; use specific tags - or commits - instead.
 
-**Options**
-
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
-
 **Example**
 
 ```erlang
-{elvis_project, no_deps_master_erlang_mk, #{ignore => []}}
+{elvis_project, no_deps_master_erlang_mk, #{}}
 ```
 
 ### No deps master rebar
 
 Don't use branch `master` as the origin of your dependency; use specific tags - or commits - instead.
 
-**Options**
-
-- `IgnoreModules :: [module()]`.
-  - Default `[]`.
-
 **Example**
 
 ```erlang
-{elvis_project, no_deps_master_rebar, #{ignore => []}}
+{elvis_project, no_deps_master_rebar, #{}}
 ```
 
 ### Protocol for deps erlang.mk
@@ -563,13 +542,11 @@ Use a specific protocol for `deps`.
 
 - `Regex :: string()`.
   - Default `(https://.*|[0-9]+([.][0-9]+)*)`.
-- `IgnoreModules :: [module()].`
-  - Default `[]`
 
 **Example**
 
 ```erlang
-{elvis_project, protocol_for_deps_erlang_mk, #{regex => "(https://.*|[0-9]+([.][0-9]+)*)", ignore => []}}
+{elvis_project, protocol_for_deps_erlang_mk, #{regex => "(https://.*|[0-9]+([.][0-9]+)*)"}}
 ```
 
 ### Protocol for deps rebar
@@ -580,13 +557,11 @@ Use a specific protocol for `deps`.
 
 - `Regex :: string()`.
   - Default `(https://.*|[0-9]+([.][0-9]+)*)`.
-- `IgnoreModules :: [module()].`
-  - Default `[]`
 
 **Example**
 
 ```erlang
-{elvis_project, protocol_for_deps_rebar, #{regex => "(https://.*|[0-9]+([.][0-9]+)*)", ignore => []}}
+{elvis_project, protocol_for_deps_rebar, #{regex => "(https://.*|[0-9]+([.][0-9]+)*)"}}
 ```
 
 ### Old configuration format
