@@ -43,6 +43,26 @@ Rules, and other important changes, like new options (starting from version 0.4.
 
 - [Disabling rules](#disabling-rules)
 
+## The -elvis attribute
+
+Per-module rules can also be configured using attribute `-elvis(_).`, with the same content as is expected in `elvis.config`'s `rules` option, e.g.:
+```erlang
+-elvis([{elvis_style, no_behavior_info, #{}}]).
+-elvis([{elvis_style, no_nested_try_catch}]).
+```
+
+**Note**: a single attribute with a list of rules is _the same_ as multiples attributes with a list of rules each - the rules are "merged" - as in:
+```erlang
+-elvis([{elvis_style, no_behavior_info, #{}}, {elvis_style, no_nested_try_catch}]).
+```
+
+The `ignore` attribute, in this case, has limited value, since it'll be ignored for "other" modules. You can always play with the following, but results may not be surprising.
+```erlang
+-module(mymodule).
+-elvis([{elvis_style, nesting_level, #{level => 4, ignore => [mymodule]}}]).
+...
+```
+
 ### Line Length
 
 No line should be longer than `Limit`. Comments can be skipped.
