@@ -632,3 +632,35 @@ You can add the exceptions using the following syntax:
     {verbose, true}
 ]}].
 ```
+
+# Rulesets
+
+Rulesets in `elvis` are used to group individual rules together and can save a lot of duplication. `elvis` currently four pre-defined rulesets and the ability to specify custom rulesets in the configuration file.
+
+The four pre-defined rulesets are:
+
+* `erl_files`, for erlang source files.
+* `makefiles`, for makefiles.
+* `rebar_config`, for rebar configuration files.
+* `elvis_config`, for elvis configuration files.
+
+Custom rulesets are defined in a {ruleset, #{}} tuple in the elvis configuration. Each key in the dictionary represent the ruleset names and should be mapped to a list of rules as defined in a standard ruleset.
+
+Example configuration with ruleset:
+
+```erlang
+[{elvis, [
+    {rulesets,
+        #{ ruleset_name => [
+                {elvis_style, max_module_length, #{}},
+                {elvis_style, no_common_caveats_call, #{}}
+           ] }
+    },
+    {config, [
+        #{ dirs => ["src/**", "test/**"],
+           filter => "*.erl",
+           ruleset => ruleset_name
+           }
+    ]}
+]}].
+```
