@@ -129,14 +129,15 @@ Macro names should only contain upper-case alphanumeric characters.
 
 **Options**
 
-- None.
+- `Regex :: string()`. (since [1.0.0](https://github.com/inaka/elvis_core/releases/tag/1.0.0))
+  - Default `"^([A-Z][A-Z_0-9]+)$"`.
 
 **Example**
 
 ```erlang
 {elvis_style, macro_names}
 %% or
-{elvis_style, macro_names, #{}}
+{elvis_style, macro_names, #{ regex => "^([A-Z][A-Z_0-9]+)$" }}
 ```
 
 ### Macro Module Names
