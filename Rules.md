@@ -51,7 +51,7 @@ Per-module rules can also be configured using attribute `-elvis(_).`, with the s
 -elvis([{elvis_style, no_nested_try_catch}]).
 ```
 
-**Note**: a single attribute with a list of rules is _the same_ as multiples attribute with a list of rules each - the rules are "merged" - as in:
+**Note**: a single attribute with a list of rules is _the same_ as multiple attributes with a list of rules each - the rules are "merged" - as in:
 ```erlang
 -elvis([{elvis_style, no_behavior_info, #{}}, {elvis_style, no_nested_try_catch}]).
 ```
@@ -67,7 +67,7 @@ In this case, the `ignore` attribute has limited value since it'll be ignored fo
 
 Specific rules (signaled with "Works on `.beam` file? Yes!") allow you to perform analysis directly on beam files (instead of source code). 
 
-Though this analysis may be useful for pin-pointing certain elements, beware that, e.g., reported line numbers would most surely not correspond with those in the source file.
+Though this analysis may be useful for pin-pointing certain elements, beware that, e.g., reported line numbers will most surely not correspond with those in the source file.
 
 ## Style
 
