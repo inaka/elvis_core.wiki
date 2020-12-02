@@ -515,6 +515,25 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
                                                              {erlang, size, 1}]}}.
 ```
 
+### Atom Naming Convention
+(since [1.0.0](https://github.com/inaka/elvis_core/releases/tag/1.0.0))
+
+All atoms should be named according to the regular expression provided. Atoms enclosed in apostrophes have special meaning and are thus handled by a different configuration option (use `same` if you want the same value as `regex`).
+
+**Options**
+
+- `Regex :: string()`.
+  - Default `"^([a-z][a-z0-9]*_?)*(_SUITE)?$"`.
+- `EnclosedAtoms :: string()`.
+  - Default `".*"`.
+
+**Examples**
+
+```erlang
+{elvis_style, atom_naming_convention, #{ regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$",
+                                         enclosed_atoms => ".*" }}.
+```
+
 ### No deps master erlang.mk
 
 Don't use branch `master` as the origin of your dependency; use specific tags - or commits - instead.
