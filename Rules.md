@@ -537,6 +537,8 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 
 All atoms should be named according to the regular expression provided. Atoms enclosed in apostrophes have special meaning and are thus handled by a different configuration option (use `same` if you want the same value as `regex`).
 
+> Works on `.beam` file? Yes!
+
 **Options**
 
 - `Regex :: string()`.
