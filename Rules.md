@@ -59,7 +59,7 @@ Per-module rules can also be configured using attribute `-elvis(_).`, with the s
 In this case, the `ignore` attribute has limited value since it'll be ignored for "other" modules. You can always play with the following, but results may not be surprising.
 ```erlang
 -module(mymodule).
--elvis([{elvis_style, nesting_level, #{level => 4, ignore => [mymodule]}}]).
+-elvis([{elvis_style, nesting_level, #{ level => 4, ignore => [mymodule] }}]).
 ...
 ```
 
@@ -85,7 +85,9 @@ No line should be longer than `Limit`. Comments can be skipped.
 **Example**
 
 ```erlang
-{elvis_text_style, line_length, #{limit => 100, skip_comments => false}}
+{elvis_text_style, line_length, #{ limit => 100
+                                 , skip_comments => false
+                                 }}
 ```
 
 ### No Tabs
@@ -116,9 +118,9 @@ There should be no lines that end with whitespace characters.
 **Example**
 
 ```erlang
-{elvis_text_style, no_trailing_whitespace, #{ignore_empty_lines => true}}
+{elvis_text_style, no_trailing_whitespace, #{ ignore_empty_lines => true }}
 %% or
-{elvis_text_style, no_trailing_whitespace, #{ignore_empty_lines => false}}
+{elvis_text_style, no_trailing_whitespace, #{ ignore_empty_lines => false }}
 %% or (equivalently to 'false')
 {elvis_text_style, no_trailing_whitespace}
 ```
@@ -168,7 +170,11 @@ There should be a space in the position (e.g., `right` or `left`) of the operato
 **Example**
 
 ```erlang
-{elvis_style, operator_spaces, #{rules => [{right, ","}, {right, "++"}, {left, "++"}]}}
+{elvis_style, operator_spaces, #{ rules => [{right, ","}
+                                          , {right, "++"}
+                                          , {left, "++"}
+                                           ]
+                                }}
 ```
 
 ### Nesting Level
@@ -185,7 +191,7 @@ There shouldn't be any nested expressions that exceed the specified level.
 **Example**
 
 ```erlang
-{elvis_style, nesting_level, #{level => 4}}
+{elvis_style, nesting_level, #{ level => 4 }}
 ```
 
 ### God Modules
@@ -202,7 +208,7 @@ Works on `.beam` file? Yes!
 **Example**
 
 ```erlang
-{elvis_style, god_modules, #{limit => 25}}
+{elvis_style, god_modules, #{ limit => 25 }}
 ```
 
 ### No If Expression
@@ -293,7 +299,7 @@ All modules should be named according to the regular expression provided.
 **Example**
 
 ```erlang
-{elvis_style, module_naming_convention, #{regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$"}}
+{elvis_style, module_naming_convention, #{ regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$" }}
 ```
 
 ### Function Naming Convention
@@ -310,7 +316,7 @@ All functions should be named according to the regular expression provided.
 **Example**
 
 ```erlang
-{elvis_style, function_naming_convention, #{regex => "^([a-z][a-z0-9]*_?)*$"}}
+{elvis_style, function_naming_convention, #{ regex => "^([a-z][a-z0-9]*_?)*$" }}
 ```
 
 ### Variable Naming Convention
@@ -327,7 +333,7 @@ All variables should be named according to the regular expression provided.
 **Example**
 
 ```erlang
-{elvis_style, variable_naming_convention, #{regex => "^_?([A-Z][0-9a-zA-Z]*)$"}}
+{elvis_style, variable_naming_convention, #{ regex => "^_?([A-Z][0-9a-zA-Z]*)$" }}
 ```
 
 ### State Record and Type
@@ -400,7 +406,7 @@ It's possible to tune the `min_complexity` parameter to what you consider correc
 ```erlang
 {elvis_style, dont_repeat_yourself}
 %% or
-{elvis_style, dont_repeat_yourself, #{min_complexity => 10}}
+{elvis_style, dont_repeat_yourself, #{ min_complexity => 10 }}
 ```
 
 ### Max Module Length
@@ -423,7 +429,10 @@ This specifies an upper bound on module file **line** length. Lines that are com
 ```erlang
 {elvis_style, max_module_length}
 %% or
-{elvis_style, max_module_length, #{max_length => 500, count_comments => false, count_whitespace => false}}.
+{elvis_style, max_module_length, #{ max_length => 500
+                                  , count_comments => false
+                                  , count_whitespace => false
+                                  }}
 ```
 
 ### Max Function Length
@@ -444,9 +453,10 @@ This specifies an upper bound on function **line** length. Lines that are commen
 ```erlang
 {elvis_style, max_function_length}
 %% or
-{elvis_style, max_function_length, #{max_length => 30,
-                                     count_comments => false,
-                                     count_whitespace => false}}.
+{elvis_style, max_function_length, #{ max_length => 30,
+                                    , count_comments => false,
+                                    , count_whitespace => false
+                                    }}
 ```
 
 ### No call
@@ -464,7 +474,7 @@ This and the following two rules - [No debug call](#no-debug-call) and [No Commo
 **Examples**
 
 ```erlang
-{elvis_style, no_call, #{no_call_functions => []}}.
+{elvis_style, no_call, #{ no_call_functions => [] }}
 ```
 
 ### No debug call
@@ -483,7 +493,12 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 ```erlang
 {elvis_style, no_debug_call}
 %% or
-{elvis_style, no_debug_call, #{debug_functions => [{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}]}}.
+{elvis_style, no_debug_call, #{ debug_functions => [{ct, pal}
+                                                  , {ct, print}
+                                                  , {io, format, 1}
+                                                  , {io, format, 2}
+                                                   ]
+                              }}
 ```
 
 ### No Common Caveats
@@ -494,11 +509,11 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 **Options**
 
 - `CaveatFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
-   - Default `[{timer, send_after,2},
-               {timer, send_after,3},
-               {timer, send_interval,2},
-               {timer, send_interval,3},
-               {erlang, size, 1}
+   - Default `[{timer, send_after, 2}
+             , {timer, send_after, 3}
+             , {timer, send_interval, 2}
+             , {timer, send_interval, 3}
+             , {erlang, size, 1}
               ]`.
 
 **Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
@@ -508,11 +523,13 @@ The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncavea
 ```erlang
 {elvis_style, no_common_caveats_call}
 %% or
-{elvis_style, no_common_caveats_call, #{caveat_functions => [{timer, send_after,2},
-                                                             {timer, send_after,3},
-                                                             {timer, send_interval,2},
-                                                             {timer, send_interval,3},
-                                                             {erlang, size, 1}]}}.
+{elvis_style, no_common_caveats_call, #{ caveat_functions => [{timer, send_after, 2}
+                                                            , {timer, send_after, 3}
+                                                            , {timer, send_interval, 2}
+                                                            , {timer, send_interval, 3}
+                                                            , {erlang, size, 1}
+                                                             ]
+                                       }}
 ```
 
 ### Atom Naming Convention
@@ -530,8 +547,9 @@ All atoms should be named according to the regular expression provided. Atoms en
 **Examples**
 
 ```erlang
-{elvis_style, atom_naming_convention, #{ regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$",
-                                         enclosed_atoms => ".*" }}.
+{elvis_style, atom_naming_convention, #{ regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$"
+                                       , enclosed_atoms => ".*"
+                                       }}
 ```
 
 ### No deps master erlang.mk
@@ -566,7 +584,7 @@ Use a specific protocol for `deps`.
 **Example**
 
 ```erlang
-{elvis_project, protocol_for_deps_erlang_mk, #{regex => "(https://.*|[0-9]+([.][0-9]+)*)"}}
+{elvis_project, protocol_for_deps_erlang_mk, #{ regex => "(https://.*|[0-9]+([.][0-9]+)*)" }}
 ```
 
 ### Protocol for deps rebar
@@ -581,7 +599,7 @@ Use a specific protocol for `deps`.
 **Example**
 
 ```erlang
-{elvis_project, protocol_for_deps_rebar, #{regex => "(https://.*|[0-9]+([.][0-9]+)*)"}}
+{elvis_project, protocol_for_deps_rebar, #{ regex => "(https://.*|[0-9]+([.][0-9]+)*)" }}
 ```
 
 ### Old configuration format
@@ -621,35 +639,28 @@ You can add the exceptions using the following syntax:
 ```erlang
 [{elvis, [
     {config, [
-        #{ dirs => ["src/**", "test/**"],
-           filter => "*.erl",
-           ruleset => erl_files,
-           rules => [
-               % these are not enforced by default, so are added here for completeness
-                {elvis_style, max_module_length, #{}},
-                {elvis_style, no_common_caveats_call, #{}}
-               % your exceptional rules
-           ] },
-        #{ dirs => ["."],
-           filter => "Makefile",
-           ruleset => makefiles,
-           rules => [
-               % your exceptional rules
-           ] },
-        #{ dirs => ["."],
-           filter => "rebar.config",
-           ruleset => rebar_config,
-           rules => [
-               % your exceptional rules
-           ] },
-        #{ dirs => ["."],
-           filter => "elvis.config",
-           ruleset => elvis_config,
-           rules => [
-               % your exceptional rules
-           ] }
-    ]},
-    {verbose, true}
+        #{ dirs => ["src/**", "test/**"]
+         , filter => "*.erl"
+         , ruleset => erl_files
+         % these are not enforced by default, so are added here for completeness
+         , rules => [{elvis_style, max_module_length, #{}}
+                   , {elvis_style, no_common_caveats_call, #{}}
+                    ]
+         }
+      , #{ dirs => ["."]
+         , filter => "Makefile"
+         , ruleset => makefiles
+         , rules => [] }
+      , #{ dirs => ["."]
+         , filter => "rebar.config"
+         , ruleset => rebar_config
+         , rules => [] }
+      , #{ dirs => ["."]
+         , filter => "elvis.config"
+         , ruleset => elvis_config
+         , rules => [] }
+    ]}
+  , {verbose, true}
 ]}].
 ```
 
@@ -671,16 +682,17 @@ Example configuration with ruleset:
 ```erlang
 [{elvis, [
     {rulesets,
-        #{ ruleset_name => [
-                {elvis_style, max_module_length, #{}},
-                {elvis_style, no_common_caveats_call, #{}}
-           ] }
-    },
-    {config, [
-        #{ dirs => ["src/**", "test/**"],
-           filter => "*.erl",
-           ruleset => ruleset_name
-           }
-    ]}
+        #{ ruleset_name => [{elvis_style, max_module_length, #{}}
+                          , {elvis_style, no_common_caveats_call, #{}}
+                           ]
+         }
+    }
+  , {config,
+        [#{ dirs => ["src/**" , "test/**"]
+          , filter => "*.erl"
+          , ruleset => ruleset_name
+          }
+        ]
+    }
 ]}].
 ```
