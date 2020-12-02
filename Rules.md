@@ -198,7 +198,7 @@ There shouldn't be any nested expressions that exceed the specified level.
 
 There shouldn't be any modules that export a number of functions greater than the specified limit.
 
-Works on `.beam` file? Yes!
+> Works on `.beam` file? Yes!
 
 **Options**
 
