@@ -79,8 +79,10 @@ No line should be longer than `Limit`. Comments can be skipped.
 
 - `Limit :: pos_integer().`
   - Default `100`
-- `SkipComments :: boolean().`
-  - Default `false`
+- `SkipComments :: false | any | whole_line.`
+  - Default `false`, means _emit a warning for every line that goes over `Limit`_
+  - `any` means _don't emit a warning if the part of the line that goes over `Limit` belongs to a comment_
+  - `whole_line` means _don't emit a warning if the line that goes over `Limit` is *just* a comment_
 
 **Example**
 
