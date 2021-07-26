@@ -30,6 +30,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No call](#no-call)
 - [No debug call](#no-debug-call)
 - [No Common Caveats](#no-common-caveats)
+- [Atom Naming Convention](#atom-naming-convention)
 
 ## Project
 
