@@ -31,6 +31,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No debug call](#no-debug-call)
 - [No Common Caveats](#no-common-caveats)
 - [Atom Naming Convention](#atom-naming-convention)
+- [Numeric Format](#numeric-format)
 
 ## Project
 
@@ -555,6 +556,35 @@ All atoms should be named according to the regular expression provided. Atoms en
 {elvis_style, atom_naming_convention, #{ regex => "^([a-z][a-z0-9]*_?)*(_SUITE)?$"
                                        , enclosed_atoms => ".*"
                                        }}
+```
+
+### Numeric Format
+(since [1.3.0](https://github.com/inaka/elvis_core/releases/tag/1.3.0))
+
+All numbers should be formatted according to the regular expression(s) provided. There is a general regex, and also one for integers and one for floats.
+By default, all numbers are valid. The goal of the rule is to allow devs to warn on the presence of numbers like `1_23_456_7890` and require them to be written either as `1_234_567_890` or `1234567890`, instead.
+
+> Works on `.beam` file? No.
+Numbers there are just numbers. They can't be formatted.
+
+**Options**
+
+- `Regex :: string()`.
+  - Default `".*"`.
+- `IntRegex :: string() | same`.
+  - Default `same`.
+  - `same` means _use the generic regex_
+- `FloatRegex :: string() | same`.
+  - Default `same`.
+  - `same` means _use the generic regex_
+
+**Examples**
+
+```erlang
+{elvis_style, numeric_format, #{ regex => "^[^_]*$"  % Don't use underscores
+                               , int_regex => ".*"   % Except for integers
+                               , float_regex => same
+                               }}
 ```
 
 ### No deps master erlang.mk
