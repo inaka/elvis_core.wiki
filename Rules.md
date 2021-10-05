@@ -32,6 +32,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No Common Caveats](#no-common-caveats)
 - [Atom Naming Convention](#atom-naming-convention)
 - [Numeric Format](#numeric-format)
+- [Behaviour Spelling](#behaviour-spelling)
 
 ## Project
 
@@ -565,7 +566,6 @@ All numbers should be formatted according to the regular expression(s) provided.
 By default, all numbers are valid. The goal of the rule is to allow devs to warn on the presence of numbers like `1_23_456_7890` and require them to be written either as `1_234_567_890` or `1234567890`, instead.
 
 > Works on `.beam` file? No.
-Numbers there are just numbers. They can't be formatted.
 
 **Options**
 
@@ -585,6 +585,23 @@ Numbers there are just numbers. They can't be formatted.
                                , int_regex => ".*"   % Except for integers
                                , float_regex => same
                                }}
+```
+
+### Behaviour Spelling
+
+Use a consistent spelling for behaviour attributes in modules.
+
+> Works on `.beam` file? Yes.
+
+**Options**
+
+- `Spelling :: behaviour | behavior`.
+  - Default `behaviour`.
+
+**Examples**
+
+```erlang
+{elvis_style, behaviour_spelling, #{ spelling => behaviour }}
 ```
 
 ### No deps master erlang.mk
