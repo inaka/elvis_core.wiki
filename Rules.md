@@ -11,6 +11,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No Trailing Whitespace](#no-trailing-whitespace)
 - [Macro Names](#macro-names)
 - [Macro Module Names](#macro-module-names)
+- [No Macros](#no-macros)
 - [Operator Spaces](#operator-spaces)
 - [Nesting Level](#nesting-level)
 - [God Modules](#god-modules)
@@ -134,6 +135,8 @@ There should be no lines that end with whitespace characters.
 
 Macro names should only contain upper-case alphanumeric characters.
 
+> Works on `.beam` file? Not really! (it consumes results Ok, but these might be unexpected)
+
 **Options**
 
 - `Regex :: string()`. (since [1.0.0](https://github.com/inaka/elvis_core/releases/tag/1.0.0))
@@ -151,6 +154,8 @@ Macro names should only contain upper-case alphanumeric characters.
 
 Macros should not be used in dynamic calls, either in the module position (i.e. `?SOME_MACRO:function_name()`) or the function position (i.e. `module_name:?FUNCTION()`). An exception to this is the usage of the `?MODULE` macro in the module position.
 
+> Works on `.beam` file? Not really! (it consumes results Ok, but these might be unexpected)
+
 **Options**
 
 - None.
@@ -163,9 +168,31 @@ Macros should not be used in dynamic calls, either in the module position (i.e. 
 {elvis_style, macro_module_names, #{}}
 ```
 
+### No Macros
+(since [1.4.0](https://github.com/inaka/elvis_core/releases/tag/1.4.0))
+
+Macros should be avoided. An exception to this is the usage of predefined macros, like `FUNCTION`, and `MODULE`. User-defined exceptions can also be found in option `allow`.
+
+> Works on `.beam` file? Not really! (it consumes results Ok, but these might be unexpected)
+
+**Options**
+
+- `Allow :: [atom()]` 
+  - Default `disable`.
+
+**Example**
+
+```erlang
+{elvis_style, no_macros}
+%% or
+{elvis_style, no_macros, #{ allow => ['SERVER'] }}
+```
+
 ### Operator Spaces
 
 There should be a space in the position (e.g., `right` or `left`) of the operators specified. The operator can be any string.
+
+> Works on `.beam` file? Not really! (it consumes results Ok, but these might be unexpected)
 
 **Options**
 
@@ -277,6 +304,8 @@ Don't use a variable whose name indicates it is actually an ignored variable (i.
 ### No Behavior Info
 
 Don't use attributes `behavior_info` or `behaviour_info`; use `callback` instead.
+
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -420,6 +449,8 @@ This specifies an upper bound on module file **line** length. Lines that are com
 
 **Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
 
+> Works on `.beam` file? Yes!
+
 **Options**
 
 - `MaxLength :: non_neg_integer()`.
@@ -443,6 +474,8 @@ This specifies an upper bound on module file **line** length. Lines that are com
 ### Max Function Length
 
 This specifies an upper bound on function **line** length. Lines that are comments and/or whitespace can be either included or excluded from the line count.
+
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -470,6 +503,8 @@ This specifies an upper bound on function **line** length. Lines that are commen
 This and the following two rules - [No debug call](#no-debug-call) and [No Common Caveats](#no-common-caveats) - raise warnings when certain functions are called.  This rule is used internally to implement the others and, on its own, makes no checks on your code (the default `no_call_functions` list is empty).  However, it is a convenient place to add your own list of calls to avoid (especially calls to third party libraries, where you can't just deprecate undesired functions).
 
 **Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
+
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -510,6 +545,8 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 (since [0.4.0](https://github.com/inaka/elvis_core/releases/tag/0.4.0))
 
 The [Erlang Efficiency Guide](http://erlang.org/doc/efficiency_guide/commoncaveats.html) has a list of "Common Caveats" suggesting more efficient alternatives to several common functions.  This rule provides warnings if you call "inefficient" functions with entirely equivalent (efficient) alternatives.
+
+> Works on `.beam` file? Yes!
 
 **Options**
 
@@ -565,7 +602,7 @@ All atoms should be named according to the regular expression provided. Atoms en
 All numbers should be formatted according to the regular expression(s) provided. There is a general regex, and also one for integers and one for floats.
 By default, all numbers are valid. The goal of the rule is to allow devs to warn on the presence of numbers like `1_23_456_7890` and require them to be written either as `1_234_567_890` or `1234567890`, instead.
 
-> Works on `.beam` file? No.
+> Works on `.beam` file? No. (numbers there are just numbers; they can't be formatted)
 
 **Options**
 
