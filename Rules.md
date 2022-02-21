@@ -449,7 +449,7 @@ This specifies an upper bound on module file **line** length. Lines that are com
 
 **Notice**: this rule is not enforced by default. Check the [example `elvis.config` file](#example-elvisconfig) below to see how you can enforce it.
 
-> Works on `.beam` file? Yes!
+> Works on `.beam` file? Not really! (it consumes results Ok, but these might be unexpected, since the files are pre-processed)
 
 **Options**
 
@@ -475,7 +475,7 @@ This specifies an upper bound on module file **line** length. Lines that are com
 
 This specifies an upper bound on function **line** length. Lines that are comments and/or whitespace can be either included or excluded from the line count.
 
-> Works on `.beam` file? Yes!
+> Works on `.beam` file? Not really! (it consumes results Ok, but these might be unexpected, since the files are pre-processed)
 
 **Options**
 
