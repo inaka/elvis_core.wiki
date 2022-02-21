@@ -67,7 +67,7 @@ In this case, the `ignore` attribute has limited value since it'll be ignored fo
 ...
 ```
 
-## beam_files
+## BEAM files
 
 Specific rules (signaled with "Works on `.beam` file? Yes!") allow you to perform analysis directly on beam files (instead of source code). 
 
