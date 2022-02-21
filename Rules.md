@@ -305,7 +305,7 @@ Don't use a variable whose name indicates it is actually an ignored variable (i.
 
 Don't use attributes `behavior_info` or `behaviour_info`; use `callback` instead.
 
-> Works on `.beam` file? Yes!
+> Works on `.beam` file? No.
 
 **Options**
 
