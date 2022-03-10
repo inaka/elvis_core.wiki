@@ -491,7 +491,7 @@ This specifies an upper bound on function **line** length. Lines that are commen
 ```erlang
 {elvis_style, max_function_length}
 %% or
-{elvis_style, max_function_length, #{ max_length => 30,
+{elvis_style, max_function_length, #{ max_length => 30
                                     , count_comments => false
                                     , count_whitespace => false
                                     }}
