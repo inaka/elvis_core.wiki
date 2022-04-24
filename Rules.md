@@ -13,6 +13,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [Macro Module Names](#macro-module-names)
 - [No Macros](#no-macros)
 - [Operator Spaces](#operator-spaces)
+- [No Space](#no-space)
 - [Nesting Level](#nesting-level)
 - [God Modules](#god-modules)
 - [No If Expression](#no-if-expression)
@@ -206,6 +207,27 @@ There should be a space in the position (e.g., `right` or `left`) of the operato
 {elvis_style, operator_spaces, #{ rules => [{right, ","}
                                           , {right, "++"}
                                           , {left, "++"}
+                                           ]
+                                }}
+```
+
+### No Space
+(since [1.4.0](https://github.com/inaka/elvis_core/releases/tag/1.4.0))
+
+There should be no space in the position (e.g., `right` or `left`) of the text specified. The text can be any string.
+
+> Works on `.beam` file? Not really! (it consumes results Ok, but these might be unexpected)
+
+**Options**
+
+- `Rules :: [{right | left, string()}].`
+  - Default `[{right, "("}, {left, ")"}]`
+
+**Example**
+
+```erlang
+{elvis_style, operator_spaces, #{ rules => [{right, "("}
+                                          , {left, ")"}
                                            ]
                                 }}
 ```
