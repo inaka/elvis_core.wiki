@@ -226,10 +226,10 @@ There should be no space in the position (e.g., `right` or `left`) of the text s
 **Example**
 
 ```erlang
-{elvis_style, operator_spaces, #{ rules => [{right, "("}
-                                          , {left, ")"}
-                                          , {left, ","}
-                                           ]
+{elvis_style, no_space, #{ rules => [{right, "("}
+                                   , {left, ")"}
+                                   , {left, ","}
+                                    ]
                                 }}
 ```
 
