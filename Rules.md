@@ -221,13 +221,14 @@ There should be no space in the position (e.g., `right` or `left`) of the text s
 **Options**
 
 - `Rules :: [{right | left, string()}].`
-  - Default `[{right, "("}, {left, ")"}]`
+  - Default `[{right, "("}, {left, ")"}, {left, ","}]`
 
 **Example**
 
 ```erlang
 {elvis_style, operator_spaces, #{ rules => [{right, "("}
                                           , {left, ")"}
+                                          , {left, ","}
                                            ]
                                 }}
 ```
