@@ -12,6 +12,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [Macro Names](#macro-names)
 - [Macro Module Names](#macro-module-names)
 - [No Macros](#no-macros)
+- [No Block Expressions](#no-block-expressions)
 - [Operator Spaces](#operator-spaces)
 - [No Space](#no-space)
 - [Nesting Level](#nesting-level)
@@ -188,6 +189,21 @@ Macros should be avoided. An exception to this is the usage of predefined macros
 {elvis_style, no_macros}
 %% or
 {elvis_style, no_macros, #{ allow => ['SERVER'] }}
+```
+
+### No Block Expressions
+(since [1.4.0](https://github.com/inaka/elvis_core/releases/tag/1.4.0))
+
+Block expressions should be avoided.
+
+> Works on `.beam` file? Yes.
+
+**Example**
+
+```erlang
+{elvis_style, no_block_expressions}
+%% or
+{elvis_style, no_block_expressions, #{}}
 ```
 
 ### Operator Spaces
