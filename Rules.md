@@ -172,7 +172,7 @@ Macros should not be used in dynamic calls, either in the module position (i.e. 
 ```
 
 ### No Macros
-(since [1.4.0](https://github.com/inaka/elvis_core/releases/tag/1.4.0))
+(since [1.3.2](https://github.com/inaka/elvis_core/releases/tag/1.3.2))
 
 Macros should be avoided. An exception to this is the usage of predefined macros, like `FUNCTION`, and `MODULE`. User-defined exceptions can also be found in option `allow`.
 
