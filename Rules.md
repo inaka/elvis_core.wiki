@@ -35,6 +35,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No Common Caveats](#no-common-caveats)
 - [Atom Naming Convention](#atom-naming-convention)
 - [No throw](#no-throw)
+- [No catch expressions](#no-catch-expressions)
 - [Numeric Format](#numeric-format)
 - [Behaviour Spelling](#behaviour-spelling)
 
@@ -651,6 +652,23 @@ Raising exceptions with `throw` is discouraged. This rule warns you about uninte
 
 ```erlang
 {elvis_style, no_throw, #{}}
+```
+
+### No catch expressions
+(since [1.4.0](https://github.com/inaka/elvis_core/releases/tag/1.4.0))
+
+Use of catch expressions is discouraged, for performance reasons (always generates a stacktrace) and consumption reason (return values are "incomprehensible")
+
+> Works on `.beam` file? Yes!
+
+**Options**
+
+- None.
+
+**Examples**
+
+```erlang
+{elvis_style, no_catch_expressions, #{}}
 ```
 
 ### Numeric Format
