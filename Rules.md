@@ -35,6 +35,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No Common Caveats](#no-common-caveats)
 - [Atom Naming Convention](#atom-naming-convention)
 - [No throw](#no-throw)
+- [No author](#no-author)
 - [No catch expressions](#no-catch-expressions)
 - [Numeric Format](#numeric-format)
 - [Behaviour Spelling](#behaviour-spelling)
@@ -652,6 +653,24 @@ Raising exceptions with `throw` is discouraged. This rule warns you about uninte
 
 ```erlang
 {elvis_style, no_throw, #{}}
+```
+
+### No author
+(since [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0))
+
+[According to @aboroska…](https://github.com/inaka/elvis_core/issues/149#issuecomment-699679362)...
+> AFAIK this custom of adding an `author` attribute came from Ericsson with the intention to help operations/testers to call/notify the right developers when a crash happened. I don't understand why people still use it. 🤷‍♂️
+
+> Works on `.beam` file? Yes!
+
+**Options**
+
+- None.
+
+**Examples**
+
+```erlang
+{elvis_style, no_author, #{}}
 ```
 
 ### No catch expressions
