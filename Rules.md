@@ -35,6 +35,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No Common Caveats](#no-common-caveats)
 - [Atom Naming Convention](#atom-naming-convention)
 - [No throw](#no-throw)
+- [No `$ `](#no-dollar-space)
 - [No author](#no-author)
 - [No catch expressions](#no-catch-expressions)
 - [Numeric Format](#numeric-format)
@@ -654,6 +655,23 @@ Raising exceptions with `throw` is discouraged. This rule warns you about uninte
 
 ```erlang
 {elvis_style, no_throw, #{}}
+```
+
+### No `$ `
+(since [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0))
+
+Do not use `$ `, use `$\s` instead.
+
+> Works on `.beam` file? No
+
+**Options**
+
+- None.
+
+**Examples**
+
+```erlang
+{elvis_style, no_dollar_space, #{}}
 ```
 
 ### No author
