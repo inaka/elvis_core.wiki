@@ -35,7 +35,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No Common Caveats](#no-common-caveats)
 - [Atom Naming Convention](#atom-naming-convention)
 - [No throw](#no-throw)
-- [No `$ `](#no-dollar-space)
+- [No `$ `](##no--)
 - [No author](#no-author)
 - [No catch expressions](#no-catch-expressions)
 - [Numeric Format](#numeric-format)
