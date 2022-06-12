@@ -39,6 +39,7 @@ Rules and other significant changes, like new options (starting from version `0.
 - [No catch expressions](#no-catch-expressions)
 - [Numeric Format](#numeric-format)
 - [Behaviour Spelling](#behaviour-spelling)
+- [Always Shortcircuit](#always-shortcircuit)
 
 ## Project
 
@@ -734,6 +735,22 @@ Use a consistent spelling for behaviour attributes in modules.
 
 ```erlang
 {elvis_style, behaviour_spelling, #{ spelling => behaviour }}
+```
+
+### Always Shortcircuit
+
+Use short-circuiting operators instead of the regular ones.
+
+> Works on `.beam` file? Yes.
+
+**Options**
+
+- None.
+
+**Examples**
+
+```erlang
+{elvis_style, always_shortcircuit, #{}}
 ```
 
 ### No deps master erlang.mk
