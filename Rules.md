@@ -570,7 +570,7 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 **Options**
 
 - `DebugFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
-   - Default: `[{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}, {erlang, display, 1}]` (`{erlang, display, 1}` is only included since [1.4.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0)).
+   - Default: `[{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}, {erlang, display, 1}]` (`{erlang, display, 1}` is only included since [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0)).
 
 **Examples**
 
