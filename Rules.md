@@ -46,8 +46,9 @@ Rules and other significant changes, like new options (starting from version `0.
 
 - [No deps master erlang.mk](#no-deps-master-erlangmk)
 - [No deps master rebar](#no-deps-master-rebar)
+- [No deps with branches](#no-deps-with-branches)
 - [Protocol for deps erlang.mk](#protocol-for-deps-erlangmk)
-- [Protocol for deps rebar](#protocol-for-deps-rebar)
+- [Protocol for deps](#protocol-for-deps)
 - [Old configuration format](#old-configuration-format)
 
 ## How to disable rules
@@ -220,8 +221,8 @@ There should be a space in the position (e.g., `right` or `left`) of the operato
 
 - `Rules :: [{right | left, string()}].`
   - Default
-    - Before [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0): `[{right, ","}, {right, "++"}, {left, "++"}]`
-    - Since [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0):
+    - Before [2.0.0](https://github.com/inaka/elvis_cor/_Before_/2.0.0): `[{right, ","}, {right, "++"}, {left, "++"}]`
+   _Before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0):
 ```erlang
           [{right, "++"}, {left, "++"}, {right, "="}, {left, "="}, {right, "+"}, {left, "+"},
            {right, "-"}, {left, "-"}, {right, "*"}, {left, "*"}, {right, "/"}, {left, "/"},
@@ -582,7 +583,7 @@ Don't leave debugging function calls such as `io:format` or `ct:pal` in your sou
 **Options**
 
 - `DebugFunctions :: [{module(), function(), arity()} | {module(), function()}]`.
-   - Default: `[{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}, {erlang, display, 1}]` (`{erlang, display, 1}` is only included since [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0)).
+   - Default: `[{ct, pal}, {ct, print}, {io, format, 1}, {io, format, 2}, {erlang, display, 1}]` (`{erlang, display, 1}` is onl _Before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0)).
 
 **Examples**
 
@@ -669,8 +670,8 @@ Raising exceptions with `throw` is discouraged. This rule warns you about uninte
 {elvis_style, no_throw, #{}}
 ```
 
-### No `$ `
-(since [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0))
+### No `$ 
+_Before_.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
 
 Do not use `$ `, use `$\s` instead.
 
@@ -686,8 +687,8 @@ Do not use `$ `, use `$\s` instead.
 {elvis_style, no_dollar_space, #{}}
 ```
 
-### No author
-(since [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0))
+### No autho
+_Before_.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
 
 [Paraphrasing @aboroska…](https://github.com/inaka/elvis_core/issues/149#issuecomment-699679362):
 The custom of adding an `author` attribute came from Ericsson with the intention to help operations/testers to call/notify the right developers when a crash happened.
@@ -767,8 +768,8 @@ Use a consistent spelling for behaviour attributes in modules.
 {elvis_style, behaviour_spelling, #{ spelling => behaviour }}
 ```
 
-### Always Shortcircuit
-(since [1.5.0](https://github.com/inaka/elvis_core/releases/tag/1.5.0))
+### Always Shortcircui
+_Before_.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
 
 Use short-circuiting operators instead of the regular ones.
 
@@ -786,6 +787,8 @@ Use short-circuiting operators instead of the regular ones.
 
 ### No deps master erlang.mk
 
+(Only available _before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
+
 Don't use branch `master` as the origin of your dependency; use specific tags - or commits - instead.
 
 **Example**
@@ -796,6 +799,8 @@ Don't use branch `master` as the origin of your dependency; use specific tags - 
 
 ### No deps master rebar
 
+(Only available _before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
+
 Don't use branch `master` as the origin of your dependency; use specific tags - or commits - instead.
 
 **Example**
@@ -804,7 +809,22 @@ Don't use branch `master` as the origin of your dependency; use specific tags - 
 {elvis_project, no_deps_master_rebar, #{}}
 ```
 
+### No deps with branches
+
+(Only available _since_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
+
+Don't use branches (i.e. `{branch, "my-branch"}`) for deps in `rebar.config` files.
+Prefer `tag` or `ref` instead.
+
+**Example**
+
+```erlang
+{elvis_project, no_branch_deps, #{}}
+```
+
 ### Protocol for deps erlang.mk
+
+(Only available _before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
 
 Use a specific protocol for `deps`.
 
@@ -819,9 +839,10 @@ Use a specific protocol for `deps`.
 {elvis_project, protocol_for_deps_erlang_mk, #{ regex => "(https://.*|[0-9]+([.][0-9]+)*)" }}
 ```
 
-### Protocol for deps rebar
+### Protocol for deps
 
 Use a specific protocol for `deps`.
+This rule was called `protocol_for_deps_rebar` _before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0).
 
 **Options**
 
@@ -830,8 +851,13 @@ Use a specific protocol for `deps`.
 
 **Example**
 
+* _before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0)
 ```erlang
 {elvis_project, protocol_for_deps_rebar, #{ regex => "(https://.*|[0-9]+([.][0-9]+)*)" }}
+```
+* _since_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0)
+```erlang
+{elvis_project, protocol_for_deps, #{ regex => "(https://.*|[0-9]+([.][0-9]+)*)" }}
 ```
 
 ### Old configuration format
@@ -880,10 +906,6 @@ You can add the exceptions using the following syntax:
                     ]
          }
       , #{ dirs => ["."]
-         , filter => "Makefile"
-         , ruleset => makefiles
-         , rules => [] }
-      , #{ dirs => ["."]
          , filter => "rebar.config"
          , ruleset => rebar_config
          , rules => [] }
@@ -903,7 +925,7 @@ Rulesets in `elvis` are used to group individual rules together and can save a l
 The four pre-defined rulesets are:
 
 * `erl_files`, for Erlang source files.
-* `makefiles`, for Makefiles.
+* `makefiles`, for Makefiles. (_Before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
 * `rebar_config`, for rebar configuration files.
 * `elvis_config`, for elvis configuration files.
 
