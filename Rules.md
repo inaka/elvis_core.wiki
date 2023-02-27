@@ -922,8 +922,9 @@ You can add the exceptions using the following syntax:
 
 Rulesets in `elvis` are used to group individual rules together and can save a lot of duplication. `elvis` currently has four pre-defined rulesets, but gives you the ability to specify custom rulesets in the configuration file.
 
-The four pre-defined rulesets are:
+The five pre-defined rulesets are:
 
+* `hrl_files`, for Erlang header files.
 * `erl_files`, for Erlang source files.
 * `makefiles`, for Makefiles. (_Before_ [2.0.0](https://github.com/inaka/elvis_core/releases/tag/2.0.0))
 * `rebar_config`, for rebar configuration files.
